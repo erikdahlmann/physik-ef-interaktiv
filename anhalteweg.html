@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anhalteweg – Tempo 30 oder Tempo 50?</title>
+<title>Anhalteweg: Tempo 30 oder Tempo 50?</title>
 <style>
 :root{
   --ink:#1c2733;--muted:#5b6b7b;--accent:#1565c0;--bg:#eef2f6;--card:#fff;--line:#dbe3ea;
@@ -201,7 +201,7 @@ function zeichne() {
     const vTreffer = bremsstrecke <= 0 ? v : Math.sqrt(Math.max(0, v * v - 2 * a * bremsstrecke));
     vd.className = "verdict bad";
     vd.textContent = bremsstrecke <= 0
-      ? "Der Fahrer hat noch gar nicht gebremst – Aufprall mit vollen " + fmt(v * 3.6, 0) + " km/h."
+      ? "Der Fahrer hat noch gar nicht gebremst. Aufprall mit vollen " + fmt(v * 3.6, 0) + " km/h."
       : "Aufprall mit " + fmt(vTreffer * 3.6, 0) + " km/h (" + fmt(aw - d) + " m zu spät).";
   }
 }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Selbsttest Kinematik – Klausurvorbereitung</title>
+<title>Selbsttest Kinematik: Klausurvorbereitung</title>
 <style>
 :root{--ink:#1c2733;--muted:#5b6b7b;--accent:#1565c0;--bg:#eef2f6;--card:#fff;--line:#dbe3ea;--ok:#2e7d32;--bad:#c62828;}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -69,7 +69,7 @@ footer{margin-top:1.2rem;color:var(--muted);font-size:.85rem;text-align:center}
   </div>
 </div>
 
-<footer>Physik EF.1 · Selbsttest ohne Note – ehrlich antworten hilft dir mehr als raten</footer>
+<footer>Physik EF.1 · Selbsttest ohne Note. Ehrlich antworten hilft dir mehr als raten.</footer>
 </div>
 <script>
 "use strict";
@@ -91,11 +91,11 @@ const QUESTIONS = [
   {cat:"Begriffe & Konzepte", q:"Die Steigung im t-s-Diagramm entspricht …", opts:["… der Beschleunigung.","… der Geschwindigkeit.","… der zurückgelegten Strecke.","… der Zeit."], a:1,
    ex:"Steigung = Δs/Δt = Geschwindigkeit. (Merke: Steigung im t-v-Diagramm wäre die Beschleunigung.)"},
   {cat:"Begriffe & Konzepte", q:"Die Fläche unter dem Graphen im t-v-Diagramm entspricht …", opts:["… der Beschleunigung.","… der Durchschnittsgeschwindigkeit.","… der zurückgelegten Strecke.","… der Endgeschwindigkeit."], a:2,
-   ex:"Fläche = v·t (Rechteck) bzw. ½·t·(a·t) (Dreieck) – das ist genau die Strecke s."},
+   ex:"Fläche = v·t (Rechteck) bzw. ½·t·(a·t) (Dreieck). Das ist genau die Strecke s."},
   {cat:"Begriffe & Konzepte", q:"Ein fest installierter Blitzer misst …", opts:["… die Durchschnittsgeschwindigkeit auf dem Streckenabschnitt.","… näherungsweise die Momentangeschwindigkeit.","… die Beschleunigung.","… den Anhalteweg."], a:1,
-   ex:"Der Blitzer misst über ein sehr kurzes Zeitintervall – also näherungsweise die Momentangeschwindigkeit. Section Control misst v̄ über einen längeren Abschnitt."},
-  {cat:"Begriffe & Konzepte", q:"Ein Fahrgast im gleichförmig fahrenden Zug lässt einen Ball los. Wie fällt der Ball aus seiner Sicht?", opts:["Schräg nach hinten.","Schräg nach vorne.","Senkrecht nach unten.","Gar nicht – er schwebt."], a:2,
-   ex:"Im Bezugssystem des Zuges hat der Ball keine horizontale Relativgeschwindigkeit – er fällt senkrecht. Vom Bahnsteig aus gesehen beschreibt er eine Wurfparabel."},
+   ex:"Der Blitzer misst über ein sehr kurzes Zeitintervall, also näherungsweise die Momentangeschwindigkeit. Section Control misst v̄ über einen längeren Abschnitt."},
+  {cat:"Begriffe & Konzepte", q:"Ein Fahrgast im gleichförmig fahrenden Zug lässt einen Ball los. Wie fällt der Ball aus seiner Sicht?", opts:["Schräg nach hinten.","Schräg nach vorne.","Senkrecht nach unten.","Gar nicht, er schwebt."], a:2,
+   ex:"Im Bezugssystem des Zuges hat der Ball keine horizontale Relativgeschwindigkeit. Er fällt senkrecht. Vom Bahnsteig aus gesehen beschreibt er eine Wurfparabel."},
   {cat:"Rechnen", q:"Ein Auto fährt 100 m in 8,0 s mit konstanter Geschwindigkeit. Wie groß ist v?", opts:["8,0 m/s","10,5 m/s","12,5 m/s","80 m/s"], a:2,
    ex:"v = s/t = 100 m / 8,0 s = 12,5 m/s (= 45 km/h)."},
   {cat:"Rechnen", q:"Freier Fall aus der Ruhe: Wie schnell ist ein Körper nach 2,0 s? (g ≈ 9,81 m/s²)", opts:["≈ 4,9 m/s","≈ 9,8 m/s","≈ 19,6 m/s","≈ 39,2 m/s"], a:2,
@@ -103,27 +103,27 @@ const QUESTIONS = [
   {cat:"Rechnen", q:"Freier Fall aus der Ruhe: Welche Höhe durchfällt ein Körper in 1,5 s?", opts:["≈ 7,4 m","≈ 11,0 m","≈ 14,7 m","≈ 22,1 m"], a:1,
    ex:"h = ½·g·t² = 0,5 · 9,81 · (1,5)² ≈ 11,0 m."},
   {cat:"Rechnen", q:"Gleichmäßig beschleunigte Bewegung aus der Ruhe: In der doppelten Zeit legt der Körper … zurück.", opts:["die doppelte Strecke","die dreifache Strecke","die vierfache Strecke","die halbe Strecke"], a:2,
-   ex:"s = ½at² – quadratischer Zusammenhang: doppelte Zeit → 2² = 4-fache Strecke."},
+   ex:"s = ½at², also ein quadratischer Zusammenhang: doppelte Zeit → 2² = 4-fache Strecke."},
   {cat:"Rechnen", q:"Bei doppelter Geschwindigkeit wird der Reaktionsweg … und der Bremsweg …", opts:["doppelt so lang / doppelt so lang","doppelt so lang / viermal so lang","viermal so lang / doppelt so lang","viermal so lang / viermal so lang"], a:1,
    ex:"Reaktionsweg: gleichförmig, s ~ v → doppelt. Bremsweg: v² = 2as → s ~ v² → vierfach."},
   {cat:"Diagramme", q:"Dieses t-v-Diagramm zeigt …", fig:FIG_KONSTANT, opts:["… eine gleichförmige Bewegung.","… eine gleichmäßig beschleunigte Bewegung.","… einen ruhenden Körper.","… eine Bewegung mit wachsender Beschleunigung."], a:0,
    ex:"v ist konstant (waagerechte Linie) → gleichförmige Bewegung. Ein ruhender Körper hätte v = 0, also eine Linie auf der t-Achse."},
   {cat:"Diagramme", q:"Der t-s-Graph ist eine Parabel (beginnend flach, immer steiler). Die Bewegung ist …", fig:FIG_PARABEL, opts:["… gleichförmig.","… gleichmäßig beschleunigt aus der Ruhe.","… abgebremst.","… rückwärts gerichtet."], a:1,
-   ex:"s ~ t² ergibt eine Parabel; die wachsende Steigung bedeutet wachsende Geschwindigkeit – gleichmäßig beschleunigt."},
+   ex:"s ~ t² ergibt eine Parabel; die wachsende Steigung bedeutet wachsende Geschwindigkeit: gleichmäßig beschleunigt."},
   {cat:"Diagramme", q:"Dieses t-v-Diagramm (Gerade durch den Ursprung, steigend) passt zu …", fig:FIG_TV_FALL, opts:["… einem Fallschirmspringer kurz vor der Landung.","… dem freien Fall aus der Ruhe.","… einer gleichförmigen Bewegung.","… einem bremsenden Auto."], a:1,
-   ex:"v = g·t: Gerade durch den Ursprung mit Steigung g – der freie Fall aus der Ruhe."},
+   ex:"v = g·t: Gerade durch den Ursprung mit Steigung g. Das ist der freie Fall aus der Ruhe."},
   {cat:"Messen & Auswerten", q:"Fünf Messungen einer Fallzeit: 0,64 s · 0,66 s · 0,63 s · 0,67 s · 0,65 s. Sinnvolle Ergebnisangabe?", opts:["t = 0,65 s","t = 0,650000 s","t = 0,7 s","t = 0,6431 s"], a:0,
-   ex:"Mittelwert 0,65 s; die Streuung (±0,02 s) erlaubt 2 signifikante Nachkommastellen – mehr Stellen täuschen Genauigkeit vor."},
-  {cat:"Messen & Auswerten", q:"Du vermutest s ~ t². Wie prüfst du das am besten mit einem Diagramm?", opts:["s über t auftragen und auf Krümmung schauen.","s über t² auftragen – Gerade durch den Ursprung bestätigt die Vermutung.","t über s auftragen.","Alle Messwerte mitteln."], a:1,
-   ex:"Linearisierung: Trägt man s über t² auf, wird aus s = ½at² eine Ursprungsgerade mit Steigung ½a – Abweichungen sind sofort sichtbar."},
+   ex:"Mittelwert 0,65 s; die Streuung (±0,02 s) erlaubt 2 signifikante Nachkommastellen. Mehr Stellen täuschen Genauigkeit vor."},
+  {cat:"Messen & Auswerten", q:"Du vermutest s ~ t². Wie prüfst du das am besten mit einem Diagramm?", opts:["s über t auftragen und auf Krümmung schauen.","s über t² auftragen: Eine Gerade durch den Ursprung bestätigt die Vermutung.","t über s auftragen.","Alle Messwerte mitteln."], a:1,
+   ex:"Linearisierung: Trägt man s über t² auf, wird aus s = ½at² eine Ursprungsgerade mit Steigung ½a. Abweichungen sind sofort sichtbar."},
   {cat:"Messen & Auswerten", q:"Beim Fallexperiment lässt eine Gruppe die Kugel immer erst kurz NACH dem Startgeräusch los. Welche Folge hat dieser Fehler?", opts:["Die gemessene Fallzeit ist zu groß, der berechnete g-Wert zu klein.","Die gemessene Fallzeit ist zu groß, der berechnete g-Wert zu groß.","Die gemessene Fallzeit ist zu klein, der g-Wert zu groß.","Der Fehler mittelt sich bei genügend Messungen heraus."], a:0,
    ex:"Die Uhr läuft schon, bevor die Kugel fällt → gemessene Zeit zu groß. Wegen g = 2h/t² wird der g-Wert dadurch zu klein. Das ist ein systematischer Fehler: Er wirkt bei jeder Messung in dieselbe Richtung und mittelt sich deshalb nicht heraus."},
   {cat:"Rechnen", q:"Ein Zug fährt mit 72 km/h. Wie viel ist das in m/s?", opts:["7,2 m/s","20 m/s","25,9 m/s","259 m/s"], a:1,
    ex:"72 km/h : 3,6 = 20 m/s. (Merke: von km/h nach m/s wird durch 3,6 geteilt.)"},
   {cat:"Diagramme", q:"Im t-v-Diagramm liegt der Graph eine Zeit lang UNTERHALB der t-Achse. Was bedeutet das?", opts:["Der Körper steht still.","Der Körper bewegt sich rückwärts (entgegen der gewählten Richtung).","Der Körper wird langsamer.","Das ist physikalisch unmöglich."], a:1,
-   ex:"Ein negativer v-Wert bedeutet eine Bewegung entgegen der positiven Richtung. Langsamer wird der Körper dagegen, wenn der Betrag von v abnimmt – das kann auch oberhalb der Achse passieren."},
+   ex:"Ein negativer v-Wert bedeutet eine Bewegung entgegen der positiven Richtung. Langsamer wird der Körper dagegen, wenn der Betrag von v abnimmt. Das kann auch oberhalb der Achse passieren."},
   {cat:"Begriffe & Konzepte", q:"Warum fallen im Vakuum eine Feder und ein Hammer gleich schnell?", opts:["Weil im Vakuum keine Schwerkraft wirkt.","Weil in h = ½gt² die Masse nicht vorkommt und kein Luftwiderstand bremst.","Weil beide dieselbe Dichte haben.","Weil die Feder im Vakuum schwerer wird."], a:1,
-   ex:"Die Fallgesetze enthalten die Masse nicht. Auf der Erde bremst nur der Luftwiderstand die Feder – im Vakuum (Apollo-15-Experiment auf dem Mond) fallen beide gleich."},
+   ex:"Die Fallgesetze enthalten die Masse nicht. Auf der Erde bremst nur der Luftwiderstand die Feder. Im Vakuum (Apollo-15-Experiment auf dem Mond) fallen beide gleich."},
 ];
 
 let order = [], idx = 0, score = 0, locked = false, wrongIdx = [];
@@ -220,7 +220,7 @@ function finish() {
   document.getElementById("empf").innerHTML =
     score === order.length
     ? "<b>Alles richtig.</b> Nimm dir in der Übungsphase die anspruchsvollste Aufgabe aus Pool C vor."
-    : `<b>Empfehlung für die Übungsphase:</b> Dein schwächster Bereich ist <b>${weakest.cat}</b> – starte mit <b>${POOL[weakest.cat]}</b>.`;
+    : `<b>Empfehlung für die Übungsphase:</b> Dein schwächster Bereich ist <b>${weakest.cat}</b>. Starte mit <b>${POOL[weakest.cat]}</b>.`;
 }
 
 document.getElementById("nextbtn").addEventListener("click", () => {

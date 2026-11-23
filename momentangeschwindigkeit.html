@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Momentangeschwindigkeit – Von der Sekante zur Tangente</title>
+<title>Momentangeschwindigkeit: von der Sekante zur Tangente</title>
 <style>
 :root{--ink:#1c2733;--muted:#5b6b7b;--accent:#1565c0;--bg:#eef2f6;--card:#fff;--line:#dbe3ea;--sek:#e65100;--tan:#2e7d32;}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -49,7 +49,7 @@ footer{margin-top:1.2rem;color:var(--muted);font-size:.85rem;text-align:center}
 
 <div class="card">
   <p>Das t-s-Diagramm zeigt einen <strong>100-m-Sprint</strong>: Am Anfang wird der Läufer schneller, dann läuft er mit (fast) konstanter Geschwindigkeit.
-  Die <span style="color:var(--sek);font-weight:700">orange Sekante</span> verbindet zwei Punkte im Abstand <strong>Δt</strong> – ihre Steigung ist die <strong>Durchschnittsgeschwindigkeit</strong> v̄ in diesem Intervall.
+  Die <span style="color:var(--sek);font-weight:700">orange Sekante</span> verbindet zwei Punkte im Abstand <strong>Δt</strong>. Ihre Steigung ist die <strong>Durchschnittsgeschwindigkeit</strong> v̄ in diesem Intervall.
   Was passiert, wenn du Δt immer kleiner machst?</p>
 </div>
 
@@ -61,7 +61,7 @@ footer{margin-top:1.2rem;color:var(--muted);font-size:.85rem;text-align:center}
     <label>Intervallbreite Δt = <span class="val" id="dtval"></span></label>
     <input type="range" id="dt" min="0.05" max="4" step="0.05" value="3">
   </div>
-  <label class="check"><input type="checkbox" id="showtan"> <span style="color:var(--tan);font-weight:700">Tangente</span> bei t₀ anzeigen (Kontrolle – erst nach Aufgabe 2 einschalten!)</label>
+  <label class="check"><input type="checkbox" id="showtan"> <span style="color:var(--tan);font-weight:700">Tangente</span> bei t₀ anzeigen (Kontrolle, erst nach Aufgabe 2 einschalten!)</label>
   <div class="readout">
     <div class="chip"><b>Δs</b><span id="ds"></span></div>
     <div class="chip"><b>Δt</b><span id="dtc"></span></div>
@@ -78,7 +78,7 @@ footer{margin-top:1.2rem;color:var(--muted);font-size:.85rem;text-align:center}
   <h2>Mein Messprotokoll</h2>
   <table class="prot" id="prot">
     <thead><tr><th>t₀ in s</th><th>Δt in s</th><th>Δs in m</th><th>v̄ = Δs/Δt in m/s</th></tr></thead>
-    <tbody><tr><td class="empty" colspan="4">Noch keine Werte – stelle Δt ein und klicke „＋ Wert ins Protokoll“.</td></tr></tbody>
+    <tbody><tr><td class="empty" colspan="4">Noch keine Werte. Stelle Δt ein und klicke „＋ Wert ins Protokoll“.</td></tr></tbody>
   </table>
   <div class="trend" id="trend"></div>
 </div>
@@ -87,7 +87,7 @@ footer{margin-top:1.2rem;color:var(--muted);font-size:.85rem;text-align:center}
   <h2>Aufgaben</h2>
   <ol>
     <li>Stelle <strong>t₀ = 2,0 s</strong> ein. Protokolliere v̄ für Δt = 3 s; 2 s; 1 s; 0,5 s; 0,1 s in einer Tabelle. Was beobachtest du?</li>
-    <li>Gegen welchen Wert scheint v̄ zu streben? Notiere deine Vermutung für die <strong>Momentangeschwindigkeit</strong> v(2 s) – prüfe erst danach mit der Tangente.</li>
+    <li>Gegen welchen Wert scheint v̄ zu streben? Notiere deine Vermutung für die <strong>Momentangeschwindigkeit</strong> v(2 s). Prüfe erst danach mit der Tangente.</li>
     <li>Wiederhole die Untersuchung bei t₀ = 6 s. Warum sind Sekante und Tangente hier kaum zu unterscheiden?</li>
     <li>Blitzer und Section Control (Streckenradar) messen beide „die Geschwindigkeit“. Ordne zu: Wer misst eher v̄, wer eher v? Begründe mit dem Diagramm.</li>
   </ol>
@@ -204,7 +204,7 @@ const tbody = document.querySelector("#prot tbody");
 
 function renderProt() {
   if (prot.length === 0) {
-    tbody.innerHTML = '<tr><td class="empty" colspan="4">Noch keine Werte – stelle Δt ein und klicke „＋ Wert ins Protokoll“.</td></tr>';
+    tbody.innerHTML = '<tr><td class="empty" colspan="4">Noch keine Werte. Stelle Δt ein und klicke „＋ Wert ins Protokoll“.</td></tr>';
     document.getElementById("trend").textContent = "";
     return;
   }
