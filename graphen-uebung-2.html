@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vorgang und Diagramm · Physik EF</title>
+<meta name="description" content="Teil 2 der Graphen-Übung: Zu zehn Alltagsvorgängen das passende t-s-, t-v- oder t-a-Diagramm auswählen. Eine oder zwei Antworten sind richtig.">
+<style>
+:root{
+  --papier:#fbfaf7;--karte:#fff;--tinte:#2b2b33;--grau:#6f6b78;--linie:#e6e1d6;
+  --rot:#e2653f;--blau:#3f6fae;--gelb:#f0b429;--gruen:#3d8f6f;
+  --rot-ink:#b84a28;--blau-ink:#39639c;--gruen-ink:#2f7a5c;--sand:#fff7e8;
+  --schatten:0 14px 40px rgba(40,35,30,.10);--schatten-klein:0 4px 14px rgba(40,35,30,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papier);color:var(--tinte);font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;font-size:18px;line-height:1.55}
+button{font:inherit}
+a{color:var(--blau-ink)}
+.breite{width:min(1040px,100% - 32px);margin-inline:auto}
+.marke{display:inline-block;padding:4px 14px;border-radius:999px;background:var(--tinte);color:#fff;font-size:14px;font-weight:600;letter-spacing:.4px}
+.seitenkopf{padding:44px 0 20px}
+.seitenkopf h1{margin:14px 0 6px;font-size:clamp(30px,5vw,48px);line-height:1.05;font-weight:700}
+.seitenkopf h1 span{color:var(--rot)}
+.unterzeile{margin:0;color:var(--grau);font-size:20px;max-width:44em}
+.teile{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.teile a{text-decoration:none;font-size:15px;font-weight:600;padding:7px 14px;border-radius:999px;border:1.5px solid var(--linie);background:var(--karte);color:var(--tinte)}
+.teile a[aria-current="page"]{background:var(--tinte);border-color:var(--tinte);color:#fff}
+.kasten{background:var(--karte);border:1px solid var(--linie);border-radius:20px;padding:22px 26px;box-shadow:var(--schatten);margin-bottom:22px}
+.leiste{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px}
+.fbalken{flex:1;min-width:160px;height:10px;border-radius:5px;background:var(--linie);overflow:hidden}
+.fbalken div{height:100%;width:0;transition:width .4s;background:linear-gradient(90deg,var(--gelb),var(--rot))}
+.zaehler{font-size:15px;color:var(--grau);font-weight:600}
+.uebersicht{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.uebersicht button{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--linie);background:#fff;font-size:14px;font-weight:700;color:var(--grau);cursor:pointer}
+.uebersicht button.akt{border-color:var(--tinte);color:var(--tinte)}
+.uebersicht button.ok{background:var(--gruen-ink);border-color:var(--gruen-ink);color:#fff}
+.uebersicht button.nein{background:var(--rot-ink);border-color:var(--rot-ink);color:#fff}
+.szene{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+.szene img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px;display:block;background:#efece4}
+.szene h2{margin:0 0 8px;font-size:24px;line-height:1.2}
+.szene p{margin:0 0 10px}
+.richtung{font-size:15px;color:var(--grau)}
+.anweisung{margin:18px 0 12px;font-weight:600}
+.anweisung span{font-weight:500;color:var(--grau)}
+.optionen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.opt{position:relative;display:block;border:1.5px solid var(--linie);border-radius:16px;padding:10px 10px 12px;background:#fffdf8;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#cfc9bc}
+.opt input{position:absolute;top:12px;right:12px;width:20px;height:20px;accent-color:var(--tinte)}
+.opt.gewaehlt{border-color:var(--tinte);background:#f6f3ec}
+.opt.ok{border-color:var(--gruen);background:#ecf6f1}
+.opt.nein{border-color:var(--rot);background:#fcefe9}
+.opt.verpasst{border-color:var(--gruen);border-style:dashed}
+.opt .kopf{display:flex;gap:8px;align-items:center;margin:2px 4px 6px}
+.opt .buchst{font-weight:800;font-size:15px}
+.pille{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;color:#fff}
+.p-s{background:var(--blau)}.p-v{background:var(--gruen-ink)}.p-a{background:var(--rot-ink)}
+.opt svg{display:block;width:100%;height:auto;background:#fff;border-radius:10px}
+.opt .grund{display:none;margin:8px 4px 0;font-size:15px;line-height:1.45}
+.opt.zeige .grund{display:block}
+.knoepfe{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.knopf{font-size:15px;font-weight:600;padding:10px 18px;border-radius:12px;border:1.5px solid var(--linie);background:var(--karte);color:var(--tinte);cursor:pointer}
+.knopf:hover{background:#f3f0e9}
+.knopf.voll{background:var(--tinte);border-color:var(--tinte);color:#fff}
+.knopf.voll:hover{background:#3c3c48}
+.knopf:disabled{opacity:.4;cursor:default}
+.meldung{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--sand);display:none}
+.meldung.zeigen{display:block}
+.meldung b.r{color:var(--gruen-ink)}.meldung b.f{color:var(--rot-ink)}
+.fuss{color:var(--grau);font-size:15px;padding:16px 0 50px}
+@media (max-width:820px){.szene{grid-template-columns:1fr}.optionen{grid-template-columns:1fr}}
+@media (max-width:760px){body{font-size:17px}.kasten{padding:18px}}
+</style>
+</head>
+<body>
+<header class="breite seitenkopf">
+  <span class="marke">Physik EF · Kinematik</span>
+  <h1>Vorgang und <span>Diagramm</span></h1>
+  <p class="unterzeile">Lies, was passiert, und schau dir das Bild an. Welche Diagramme passen zu dieser Bewegung? Es können eine oder zwei Antworten richtig sein.</p>
+  <nav class="teile" aria-label="Teile der Übung"><a href="graphen-uebung.html">Teil 1: Graphen lesen</a><a href="graphen-uebung-2.html" aria-current="page">Teil 2: Vorgang und Diagramm</a></nav>
+</header>
+
+<main class="breite">
+  <div class="leiste"><div class="fbalken"><div id="balken"></div></div><span class="zaehler" id="zaehler"></span></div>
+  <div class="uebersicht" id="uebersicht" aria-label="Aufgaben"></div>
+  <section class="kasten" id="aufgabe" aria-live="polite"></section>
+  <section class="kasten" id="ende" hidden></section>
+</main>
+<footer class="breite fuss">Bilder: KI-generiert (ChatGPT), stilisiert. Die Diagramme berechnet die Seite aus den Bewegungsabschnitten. Reaktionszeiten und Luftwiderstand sind weggelassen.</footer>
+
+<script>
+function modell(ab) {
+  const st = []; let t = 0, s = 0, v = 0;
+  for (const x of ab) {
+    if (x.v !== undefined) v = x.v;
+    const a = x.a || 0;
+    st.push({ t0: t, t1: t + x.d, s0: s, v0: v, a });
+    s += v * x.d + a / 2 * x.d * x.d; v += a * x.d; t += x.d;
+  }
+  return { st, T: t };
+}
+function wert(p, art, t) {
+  const u = t - p.t0;
+  if (art === "s") return p.s0 + p.v0 * u + p.a / 2 * u * u;
+  if (art === "v") return p.v0 + p.a * u;
+  return p.a;
+}
+function schritt(span, max) { for (const k of [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500]) if (span / k <= max) return k; return 1000; }
+const fmt = x => String(+x.toFixed(2)).replace(".", ",");
+const FARBE = { s: "#3f6fae", v: "#2f7a5c", a: "#b84a28" };
+const ACHSE = { s: "s in m", v: "v in m/s", a: "a in m/s²" };
+
+function zeichne(m, art) {
+  const W = 340, H = 210, L = 44, R = 14, O = 22, U = 32;
+  const stuecke = m.st.map(p => { const q = []; for (let i = 0; i <= 30; i++) { const t = p.t0 + (p.t1 - p.t0) * i / 30; q.push([t, wert(p, art, t)]); } return q; });
+  const ys = stuecke.flat().map(q => q[1]);
+  let ymin = Math.min(0, ...ys), ymax = Math.max(0, ...ys);
+  if (ymax - ymin < 1e-9) ymax = 1;
+  const pad = (ymax - ymin) * 0.12; ymax += pad; if (ymin < 0) ymin -= pad;
+  const X = t => L + t / m.T * (W - L - R), Y = y => O + (ymax - y) / (ymax - ymin) * (H - O - U);
+  const tk = schritt(m.T, 6), yk = schritt(ymax - ymin, 4);
+  let g = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="t-${art}-Diagramm">`;
+  for (let t = 0; t <= m.T + 1e-9; t += tk) g += `<line x1="${X(t)}" y1="${O}" x2="${X(t)}" y2="${H - U}" stroke="#eee9df"/><text x="${X(t)}" y="${H - U + 16}" text-anchor="middle" font-size="12" fill="#6f6b78">${fmt(t)}</text>`;
+  for (let y = Math.ceil(ymin / yk) * yk; y <= ymax + 1e-9; y += yk) g += `<line x1="${L}" y1="${Y(y)}" x2="${W - R}" y2="${Y(y)}" stroke="#eee9df"/><text x="${L - 6}" y="${Y(y) + 4}" text-anchor="end" font-size="12" fill="#6f6b78">${fmt(y)}</text>`;
+  g += `<line x1="${L}" y1="${Y(0)}" x2="${W - R + 4}" y2="${Y(0)}" stroke="#2b2b33" stroke-width="1.4"/><path d="M${W - R + 6} ${Y(0)} l-8 -4 v8z" fill="#2b2b33"/>`;
+  g += `<line x1="${L}" y1="${H - U}" x2="${L}" y2="${O - 6}" stroke="#2b2b33" stroke-width="1.4"/><path d="M${L} ${O - 8} l-4 8 h8z" fill="#2b2b33"/>`;
+  g += `<text x="${W - R}" y="${Y(0) - 6}" text-anchor="end" font-size="12" font-weight="600" fill="#2b2b33">t in s</text>`;
+  g += `<text x="${L + 6}" y="${O + 2}" font-size="12" font-weight="600" fill="#2b2b33">${ACHSE[art]}</text>`;
+  stuecke.forEach((q, i) => {
+    g += `<polyline points="${q.map(p => X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join(" ")}" fill="none" stroke="${FARBE[art]}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const nx = stuecke[i + 1];
+    if (nx && Math.abs(nx[0][1] - q[q.length - 1][1]) > 1e-6) g += `<line x1="${X(nx[0][0])}" y1="${Y(q[q.length - 1][1])}" x2="${X(nx[0][0])}" y2="${Y(nx[0][1])}" stroke="${FARBE[art]}" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+  });
+  return g + "</svg>";
+}
+
+/* Vorgänge: o = drei Diagramme {art, ab, ok, w} */
+const VORGAENGE = [
+  { id: "bus", titel: "Der Bus bremst", text: "Ein Bus fährt mit konstant 50 km/h (etwa 14 m/s). Plötzlich tritt ein Kind auf die Straße. Der Fahrer bremst scharf und gleichmäßig, bis der Bus steht.", richtung: "Fahrtrichtung positiv, Reaktionszeit weggelassen.",
+    o: [
+      { art: "v", ab: [{ d: 3, v: 14 }, { d: 3.5, a: -4 }, { d: 2.5 }], ok: true, w: "Passt: erst waagerecht (konstante Geschwindigkeit), dann fällt v gleichmäßig auf null, danach steht der Bus." },
+      { art: "s", ab: [{ d: 3, v: 14 }, { d: 3.5, a: -4 }, { d: 2.5 }], ok: true, w: "Passt: erst eine Gerade, dann wird der Graph beim Bremsen immer flacher und am Ende waagerecht. Der Bus steht." },
+      { art: "v", ab: [{ d: 3, v: 14 }, { d: 3.5, a: -4 }, { d: 2.5, a: -2 }], ok: false, w: "Passt nicht: Nach dem Halt würde v negativ. Der Bus führe rückwärts." } ] },
+  { id: "rennwagen", titel: "Überholen auf der Rennstrecke", text: "Ein Rennwagen fährt mit konstanter Geschwindigkeit hinter einem anderen. Zum Überholen beschleunigt er gleichmäßig. Danach bremst er gleichmäßig wieder auf seine alte Geschwindigkeit ab.", richtung: "Fahrtrichtung positiv.",
+    o: [
+      { art: "a", ab: [{ d: 2, v: 50 }, { d: 3, a: 4 }, { d: 3, a: -4 }, { d: 2 }], ok: true, w: "Passt: a ist erst null, beim Beschleunigen positiv, beim Abbremsen negativ und am Ende wieder null." },
+      { art: "v", ab: [{ d: 2, v: 50 }, { d: 3, a: -4 }, { d: 3, a: 4 }, { d: 2 }], ok: false, w: "Passt nicht: Hier wird der Wagen zuerst langsamer und erst danach schneller." },
+      { art: "v", ab: [{ d: 2, v: 50 }, { d: 3, a: 4 }, { d: 3, a: -4 }, { d: 2 }], ok: true, w: "Passt: v steigt gleichmäßig, fällt dann gleichmäßig zurück auf den alten Wert und bleibt dort." } ] },
+  { id: "ampel", titel: "Grün an der Ampel", text: "Ein Auto wartet an einer roten Ampel. Bei Grün fährt es gleichmäßig beschleunigt an und fährt danach mit konstanter Geschwindigkeit weiter.", richtung: "Fahrtrichtung positiv.",
+    o: [
+      { art: "s", ab: [{ d: 2, v: 0 }, { d: 4, a: 3 }, { d: 3 }], ok: true, w: "Passt: Erst waagerecht (das Auto steht), dann eine Kurve, die immer steiler wird (Anfahren), am Ende eine Gerade ohne Knick (konstante Geschwindigkeit)." },
+      { art: "a", ab: [{ d: 2, v: 0 }, { d: 7, a: 3 }], ok: false, w: "Passt nicht: a bleibt bei 3 m/s². Das Auto würde immer schneller, statt mit konstanter Geschwindigkeit weiterzufahren. Dann müsste a auf null fallen." },
+      { art: "v", ab: [{ d: 2, v: 0 }, { d: 7, v: 12 }], ok: false, w: "Passt nicht: v springt in null Sekunden von 0 auf 12 m/s. Beim gleichmäßigen Anfahren steigt v schräg an." } ] },
+  { id: "aufzug", titel: "Der Aufzug fährt nach oben", text: "Ein Aufzug fährt gleichmäßig an, fährt eine Weile mit konstanter Geschwindigkeit nach oben und bremst dann gleichmäßig bis zum Halt.", richtung: "Richtung nach oben positiv.",
+    o: [
+      { art: "s", ab: [{ d: 2, v: 1 }, { d: 4, v: 0 }, { d: 2, v: -1 }, { d: 1, v: 0 }], ok: false, w: "Passt nicht: Am Ende wird s wieder kleiner. Der Aufzug führe wieder nach unten. Wer das ankreuzt, liest das Diagramm wie ein t-v-Diagramm." },
+      { art: "v", ab: [{ d: 2, v: 0, a: 1 }, { d: 4 }, { d: 2, a: -1 }, { d: 1 }], ok: true, w: "Passt: v steigt, bleibt konstant und fällt gleichmäßig auf null. Der Graph bleibt über der Achse, der Aufzug fährt nur nach oben." },
+      { art: "a", ab: [{ d: 2, v: 0, a: 1 }, { d: 4 }, { d: 3, a: 1 }], ok: false, w: "Passt nicht: Im letzten Abschnitt ist a positiv. Der Aufzug würde dann wieder schneller. Beim Abbremsen ist a negativ." } ] },
+  { id: "skater", titel: "Rampe hinauf und zurück", text: "Eine Skaterin rollt eine lange gerade Rampe hinauf. Sie wird gleichmäßig langsamer, kehrt oben um und rollt wieder hinunter. Die Beschleunigung ist die ganze Zeit gleich.", richtung: "Richtung bergauf positiv.",
+    o: [
+      { art: "v", ab: [{ d: 3, v: 6, a: -2 }, { d: 3 }], ok: false, w: "Passt nicht: v bleibt bei null. Die Skaterin bliebe oben stehen und rollte nicht zurück." },
+      { art: "a", ab: [{ d: 6, v: 6, a: -2 }], ok: true, w: "Passt: a ist die ganze Zeit −2 m/s². Bergauf bremst das die Skaterin, bergab macht es sie schneller." },
+      { art: "v", ab: [{ d: 6, v: 6, a: -2 }], ok: true, w: "Passt: v fällt als Gerade durch die Achse. Bei 3 s ist v = 0 (Umkehrpunkt), danach ist v negativ, sie rollt bergab." } ] },
+  { id: "apfel", titel: "Der Apfel fällt", text: "Ein Apfel fällt aus 1,8 m Höhe vom Baum. Den Luftwiderstand lassen wir weg.", richtung: "Fallrichtung nach unten positiv.",
+    o: [
+      { art: "s", ab: [{ d: 0.6, v: 0, a: 9.81 }], ok: true, w: "Passt: Die Fallstrecke wächst quadratisch, s = ½·g·t². Nach 0,6 s sind es etwa 1,8 m." },
+      { art: "a", ab: [{ d: 0.2, v: 0, a: 3 }, { d: 0.2, a: 6 }, { d: 0.2, a: 9 }], ok: false, w: "Passt nicht: Beim freien Fall wird a nicht größer. Es ist die ganze Zeit g = 9,81 m/s²." },
+      { art: "v", ab: [{ d: 0.6, v: 0, a: 9.81 }], ok: true, w: "Passt: v steigt gleichmäßig von 0 auf etwa 5,9 m/s. Die Steigung ist g." } ] },
+  { id: "radfahrer", titel: "Halt an der Kreuzung", text: "Ein Radfahrer fährt gleichförmig. Vor einer Kreuzung bremst er gleichmäßig bis zum Stillstand, wartet kurz und fährt dann gleichmäßig wieder an, bis er so schnell ist wie vorher.", richtung: "Fahrtrichtung positiv.",
+    o: [
+      { art: "v", ab: [{ d: 2, v: 5 }, { d: 2, a: -2.5 }, { d: 2 }, { d: 2, a: 2.5 }, { d: 1 }], ok: true, w: "Passt: konstant, gleichmäßig auf null, null, gleichmäßig zurück auf 5 m/s, konstant." },
+      { art: "s", ab: [{ d: 2, v: 5 }, { d: 2, v: -2.5 }, { d: 2, v: 0 }, { d: 3, v: 5 }], ok: false, w: "Passt nicht: Zwischendurch wird s kleiner. Der Radfahrer führe ein Stück zurück." },
+      { art: "s", ab: [{ d: 2, v: 5 }, { d: 2, a: -2.5 }, { d: 2 }, { d: 2, a: 2.5 }, { d: 1 }], ok: true, w: "Passt: Gerade, dann flacher werdend bis waagerecht (Stillstand), dann wieder steiler werdend bis zur alten Steigung." } ] },
+  { id: "jogger", titel: "Zum Briefkasten und zurück", text: "Ein Jogger läuft mit konstant 3 m/s 60 m bis zum Briefkasten. Er wirft einen Brief ein (10 s Pause) und läuft genauso schnell zurück.", richtung: "Richtung zum Briefkasten positiv.",
+    o: [
+      { art: "s", ab: [{ d: 20, v: 3 }, { d: 10, v: 0 }, { d: 20, v: 3 }], ok: false, w: "Passt nicht: s wird nach der Pause weiter größer. Der Jogger liefe vom Start weg, statt zurückzukommen." },
+      { art: "s", ab: [{ d: 20, v: 3 }, { d: 10, v: 0 }, { d: 20, v: -3 }], ok: true, w: "Passt: Hinweg steigend, Pause waagerecht, Rückweg fallend und gleich steil wie der Hinweg (gleiches Tempo). Am Ende ist s = 0." },
+      { art: "s", ab: [{ d: 20, v: 3 }, { d: 10, v: 0 }, { d: 10, v: -6 }, { d: 10, v: 0 }], ok: false, w: "Passt nicht: Der Rückweg ist doppelt so steil. Der Jogger liefe doppelt so schnell zurück." } ] },
+  { id: "flugzeug", titel: "Start auf der Startbahn", text: "Ein Flugzeug steht am Anfang der Startbahn. Es beschleunigt gleichmäßig, bis es nach 30 s abhebt.", richtung: "Fahrtrichtung positiv.",
+    o: [
+      { art: "a", ab: [{ d: 30, v: 0, a: 2.5 }], ok: true, w: "Passt: Bei gleichmäßiger Beschleunigung ist a konstant, hier 2,5 m/s²." },
+      { art: "v", ab: [{ d: 30, v: 40 }], ok: false, w: "Passt nicht: Eine waagerechte Linie im t-v-Diagramm heißt konstante Geschwindigkeit. Das Flugzeug wird aber schneller." },
+      { art: "s", ab: [{ d: 30, v: 0, a: 2.5 }], ok: true, w: "Passt: Die Kurve wird immer steiler, weil das Flugzeug immer schneller wird. Nach 30 s sind es etwa 1,1 km." } ] },
+  { id: "rolltreppe", titel: "Auf der Rolltreppe", text: "Eine Person steht still auf einer Rolltreppe, die gleichmäßig mit 0,5 m/s nach oben fährt.", richtung: "Richtung entlang der Treppe nach oben positiv.",
+    o: [
+      { art: "v", ab: [{ d: 20, v: 0, a: 0.05 }], ok: false, w: "Passt nicht: v steigt an. Die Rolltreppe würde immer schneller, sie fährt aber gleichmäßig." },
+      { art: "s", ab: [{ d: 20, v: 0.5 }], ok: true, w: "Passt: eine steigende Gerade. Die Person legt in jeder Sekunde 0,5 m zurück." },
+      { art: "a", ab: [{ d: 20, v: 0.5, a: 0.05 }], ok: false, w: "Passt nicht: a > 0 hieße, die Person wird schneller. Bei gleichförmiger Bewegung ist a = 0." } ] }
+];
+
+const NAME = { s: "t-s", v: "t-v", a: "t-a" };
+const zustand = VORGAENGE.map(() => ({ wahl: new Set(), geprueft: false, richtig: false }));
+const reihen = VORGAENGE.map(v => { const r = [0, 1, 2]; for (let i = 2; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; });
+let akt = 0;
+
+function leiste() {
+  const fertig = zustand.filter(z => z.geprueft).length, gut = zustand.filter(z => z.richtig).length;
+  document.getElementById("balken").style.width = (fertig / VORGAENGE.length * 100) + "%";
+  document.getElementById("zaehler").textContent = `${gut} von ${VORGAENGE.length} richtig · ${fertig} bearbeitet`;
+  document.getElementById("uebersicht").innerHTML = VORGAENGE.map((_, i) =>
+    `<button class="${i === akt ? "akt " : ""}${zustand[i].geprueft ? (zustand[i].richtig ? "ok" : "nein") : ""}" data-i="${i}" aria-label="Vorgang ${i + 1}">${i + 1}</button>`).join("");
+  document.querySelectorAll("#uebersicht button").forEach(b => b.onclick = () => { akt = +b.dataset.i; zeige(); });
+}
+
+function zeige() {
+  document.getElementById("ende").hidden = true;
+  const box = document.getElementById("aufgabe"); box.hidden = false;
+  const V = VORGAENGE[akt], z = zustand[akt];
+  box.innerHTML = `
+    <div class="szene">
+      <img src="bilder/g2_${V.id}.jpg" alt="Illustration: ${V.titel}" width="1200" height="800" onerror="this.style.display='none'">
+      <div><h2>${akt + 1}. ${V.titel}</h2><p>${V.text}</p><p class="richtung">${V.richtung}</p></div>
+    </div>
+    <p class="anweisung">Welche Diagramme passen? <span>Kreuze alle passenden an (eins oder zwei).</span></p>
+    <div class="optionen">
+      ${reihen[akt].map((k, pos) => { const o = V.o[k]; return `
+        <label class="opt" data-k="${k}">
+          <input type="checkbox" ${z.wahl.has(k) ? "checked" : ""} ${z.geprueft ? "disabled" : ""} aria-label="Diagramm ${"ABC"[pos]}">
+          <div class="kopf"><span class="buchst">${"ABC"[pos]}</span><span class="pille p-${o.art}">${NAME[o.art]}-Diagramm</span></div>
+          ${zeichne(modell(o.ab), o.art)}
+          <p class="grund">${o.w}</p>
+        </label>`; }).join("")}
+    </div>
+    <div class="meldung" id="meldung"></div>
+    <div class="knoepfe">
+      <button class="knopf voll" id="pruefen" ${z.wahl.size === 0 || z.geprueft ? "disabled" : ""}>Prüfen</button>
+      <button class="knopf" id="zurueck" ${akt === 0 ? "disabled" : ""}>Zurück</button>
+      <button class="knopf" id="weiter">${akt === VORGAENGE.length - 1 ? "Auswertung" : "Weiter"}</button>
+    </div>`;
+  box.querySelectorAll(".opt").forEach(lb => {
+    const k = +lb.dataset.k, cb = lb.querySelector("input");
+    if (z.wahl.has(k) && !z.geprueft) lb.classList.add("gewaehlt");
+    cb.onchange = () => { cb.checked ? z.wahl.add(k) : z.wahl.delete(k); lb.classList.toggle("gewaehlt", cb.checked); box.querySelector("#pruefen").disabled = z.wahl.size === 0; };
+    if (z.geprueft) {
+      const ok = V.o[k].ok, gew = z.wahl.has(k);
+      lb.classList.add("zeige", ok ? (gew ? "ok" : "verpasst") : (gew ? "nein" : "x"));
+    }
+  });
+  box.querySelector("#pruefen").onclick = () => {
+    z.geprueft = true;
+    z.richtig = V.o.every((o, k) => o.ok === z.wahl.has(k));
+    zeige();
+  };
+  box.querySelector("#zurueck").onclick = () => { akt--; zeige(); };
+  box.querySelector("#weiter").onclick = () => { if (akt < VORGAENGE.length - 1) { akt++; zeige(); } else auswertung(); };
+  if (z.geprueft) {
+    const anzahl = V.o.filter(o => o.ok).length;
+    const me = box.querySelector("#meldung");
+    me.innerHTML = z.richtig ? `<b class="r">Richtig.</b> Unter jedem Diagramm steht, warum es passt oder nicht.`
+      : `<b class="f">Nicht ganz.</b> Hier ${anzahl === 1 ? "passt ein Diagramm" : "passen zwei Diagramme"}. Grün umrandet: passt. Grün gestrichelt: passt, aber nicht angekreuzt. Rot: angekreuzt, passt aber nicht.`;
+    me.classList.add("zeigen");
+  }
+  leiste();
+}
+
+function auswertung() {
+  document.getElementById("aufgabe").hidden = true;
+  const e = document.getElementById("ende"); e.hidden = false;
+  const gut = zustand.filter(z => z.richtig).length, falsch = zustand.map((z, i) => (!z.richtig ? i : -1)).filter(i => i >= 0);
+  e.innerHTML = `<h2 style="margin:0 0 6px">Auswertung: ${gut} von ${VORGAENGE.length} richtig</h2>
+    <p>${falsch.length ? "Schau dir die Begründungen bei den rot markierten Vorgängen noch einmal an und wiederhole sie. Die Diagramme werden dabei neu gemischt." : "Alles richtig. Du kannst Bewegungen sicher in Diagramme übersetzen."}</p>
+    <div class="knoepfe">${falsch.length ? `<button class="knopf voll" id="nochmal">Falsche wiederholen (${falsch.length})</button>` : ""}<button class="knopf" id="neu">Alles neu beginnen</button></div>`;
+  const mische = i => { const r = reihen[i]; for (let k = 2; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [r[k], r[j]] = [r[j], r[k]]; } };
+  const nm = e.querySelector("#nochmal");
+  if (nm) nm.onclick = () => { falsch.forEach(i => { zustand[i] = { wahl: new Set(), geprueft: false, richtig: false }; mische(i); }); akt = falsch[0]; zeige(); };
+  e.querySelector("#neu").onclick = () => { zustand.forEach((_, i) => { zustand[i] = { wahl: new Set(), geprueft: false, richtig: false }; mische(i); }); akt = 0; zeige(); };
+  leiste();
+}
+zeige();
+</script>
+</body>
+</html>
