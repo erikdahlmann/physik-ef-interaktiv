@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphen lesen · Physik EF</title>
+<meta name="description" content="Übung vor der Klausur: Bewegungen aus t-s-, t-v- und t-a-Diagrammen beschreiben. 14 Aufgaben zum Ankreuzen mit Erklärung.">
+<style>
+:root{
+  --papier:#fbfaf7;--karte:#fff;--tinte:#2b2b33;--grau:#6f6b78;--linie:#e6e1d6;
+  --rot:#e2653f;--blau:#3f6fae;--gelb:#f0b429;--gruen:#3d8f6f;
+  --rot-ink:#b84a28;--blau-ink:#39639c;--gruen-ink:#2f7a5c;--sand:#fff7e8;
+  --schatten:0 14px 40px rgba(40,35,30,.10);--schatten-klein:0 4px 14px rgba(40,35,30,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papier);color:var(--tinte);font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;font-size:18px;line-height:1.55}
+button{font:inherit}
+.breite{width:min(980px,100% - 32px);margin-inline:auto}
+.marke{display:inline-block;padding:4px 14px;border-radius:999px;background:var(--tinte);color:#fff;font-size:14px;font-weight:600;letter-spacing:.4px}
+.seitenkopf{padding:44px 0 20px}
+.seitenkopf h1{margin:14px 0 6px;font-size:clamp(30px,5vw,48px);line-height:1.05;font-weight:700}
+.seitenkopf h1 span{color:var(--rot)}
+.unterzeile{margin:0;color:var(--grau);font-size:20px;max-width:44em}
+.kasten{background:var(--karte);border:1px solid var(--linie);border-radius:20px;padding:22px 26px;box-shadow:var(--schatten);margin-bottom:22px}
+.merke{background:#2b3440;color:#f4f1ea;border-radius:20px;padding:20px 24px;margin-bottom:22px}
+.merke h2{margin:0 0 12px;font-size:20px;color:#fff}
+.regeln{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.regel{background:rgba(255,255,255,.06);border-radius:14px;padding:12px 14px}
+.regel b{color:var(--gelb)}
+.regel svg{display:block;width:100%;height:auto;margin:6px 0 4px}
+.regel p{margin:0;font-size:15.5px;line-height:1.45}
+.leiste{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px}
+.fbalken{flex:1;min-width:160px;height:10px;border-radius:5px;background:var(--linie);overflow:hidden}
+.fbalken div{height:100%;width:0;transition:width .4s;background:linear-gradient(90deg,var(--gelb),var(--rot))}
+.zaehler{font-size:15px;color:var(--grau);font-weight:600}
+.pille{display:inline-block;padding:3px 12px;border-radius:999px;font-size:14px;font-weight:700;color:#fff}
+.p-s{background:var(--blau)}.p-v{background:var(--gruen-ink)}.p-a{background:var(--rot-ink)}.p-q{background:var(--grau)}
+.aufg h2{margin:10px 0 4px;font-size:22px}
+.aufg .hinweis{margin:0 0 10px;color:var(--grau);font-size:16px}
+.graph{background:#fff;border:1px solid var(--linie);border-radius:14px;padding:6px;margin:8px 0 14px}
+.graph svg{display:block;width:100%;height:auto}
+.wahl{display:grid;gap:10px;margin:0;padding:0;border:0}
+.wahl label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--linie);border-radius:14px;cursor:pointer;background:#fffdf8;transition:border-color .15s,background .15s}
+.wahl label:hover{border-color:#cfc9bc}
+.wahl input{margin-top:5px;width:18px;height:18px;accent-color:var(--tinte);flex:none}
+.wahl label.gewaehlt{border-color:var(--tinte);background:#f6f3ec}
+.wahl label.ok{border-color:var(--gruen);background:#ecf6f1}
+.wahl label.nein{border-color:var(--rot);background:#fcefe9}
+.knoepfe{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.knopf{font-size:15px;font-weight:600;padding:10px 18px;border-radius:12px;border:1.5px solid var(--linie);background:var(--karte);color:var(--tinte);cursor:pointer}
+.knopf:hover{background:#f3f0e9}
+.knopf.voll{background:var(--tinte);border-color:var(--tinte);color:#fff}
+.knopf.voll:hover{background:#3c3c48}
+.knopf:disabled{opacity:.4;cursor:default}
+.meldung{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--sand);display:none}
+.meldung.zeigen{display:block}
+.meldung b.r{color:var(--gruen-ink)}.meldung b.f{color:var(--rot-ink)}
+.uebersicht{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.uebersicht button{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--linie);background:#fff;font-size:14px;font-weight:700;color:var(--grau);cursor:pointer}
+.uebersicht button.akt{border-color:var(--tinte);color:var(--tinte)}
+.uebersicht button.ok{background:var(--gruen-ink);border-color:var(--gruen-ink);color:#fff}
+.uebersicht button.nein{background:var(--rot-ink);border-color:var(--rot-ink);color:#fff}
+.ende h2{margin:0 0 6px}
+.fuss{color:var(--grau);font-size:15px;padding:16px 0 50px}
+@media (max-width:760px){body{font-size:17px}.regeln{grid-template-columns:1fr}.kasten{padding:18px}}
+</style>
+</head>
+<body>
+<header class="breite seitenkopf">
+  <span class="marke">Physik EF · Kinematik</span>
+  <h1>Graphen <span>lesen</span></h1>
+  <p class="unterzeile">Zu jedem Diagramm gibt es drei Beschreibungen der Bewegung. Nur eine passt. Kreuze sie an und prüfe.</p>
+</header>
+
+<main class="breite">
+  <section class="merke" aria-label="Merkregeln">
+    <h2>Woran du jedes Diagramm erkennst</h2>
+    <div class="regeln">
+      <div class="regel"><b>t-a-Diagramm</b>
+        <svg viewBox="0 0 120 54" aria-hidden="true"><line x1="6" y1="30" x2="116" y2="30" stroke="#8a93a0" stroke-width="1"/><path d="M8 12H44M44 30H78M78 44H114" stroke="#e2653f" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M44 12V30M78 30V44" stroke="#e2653f" stroke-width="1.2" stroke-dasharray="2 3"/></svg>
+        <p>Nur waagerechte Stücke. Die Beschleunigung ist in jedem Abschnitt konstant und darf von einem Abschnitt zum nächsten <b>springen</b>.</p></div>
+      <div class="regel"><b>t-v-Diagramm</b>
+        <svg viewBox="0 0 120 54" aria-hidden="true"><line x1="6" y1="48" x2="116" y2="48" stroke="#8a93a0" stroke-width="1"/><path d="M8 46L44 14H78L114 34" stroke="#3d8f6f" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <p>Nur <b>gerade</b> Stücke, ohne Sprung. Die Steigung ist die Beschleunigung. Waagerecht heißt konstante Geschwindigkeit, nicht Stillstand.</p></div>
+      <div class="regel"><b>t-s-Diagramm</b>
+        <svg viewBox="0 0 120 54" aria-hidden="true"><line x1="6" y1="48" x2="116" y2="48" stroke="#8a93a0" stroke-width="1"/><path d="M8 47Q26 42 50 30L86 12Q100 5 114 5" stroke="#3f6fae" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+        <p>Gerade oder <b>gekrümmte</b> Stücke, ohne Sprung. Gekrümmt ist der Graph dort, wo beschleunigt oder gebremst wird. Die Steigung ist die Geschwindigkeit.</p></div>
+    </div>
+  </section>
+
+  <div class="leiste">
+    <div class="fbalken"><div id="balken"></div></div>
+    <span class="zaehler" id="zaehler"></span>
+  </div>
+  <div class="uebersicht" id="uebersicht" aria-label="Aufgaben"></div>
+
+  <section class="kasten aufg" id="aufgabe" aria-live="polite" style="margin-top:16px"></section>
+  <section class="kasten ende" id="ende" hidden></section>
+</main>
+<footer class="breite fuss">Alle Diagramme zeigen Bewegungen auf einer geraden Strecke. Positive Werte bedeuten „vorwärts“.</footer>
+
+<script>
+/* Bewegung aus Abschnitten: {d: Dauer in s, v: Geschwindigkeit am Anfang (optional, sonst stetig), a: Beschleunigung} */
+function modell(abschnitte, s0 = 0, v0 = 0) {
+  const st = []; let t = 0, s = s0, v = v0;
+  for (const ab of abschnitte) {
+    if (ab.v !== undefined) v = ab.v;
+    const a = ab.a || 0;
+    st.push({ t0: t, t1: t + ab.d, s0: s, v0: v, a });
+    s += v * ab.d + a / 2 * ab.d * ab.d; v += a * ab.d; t += ab.d;
+  }
+  return { st, T: t };
+}
+function wert(m, art, t) {
+  let p = m.st.find(x => t >= x.t0 && t <= x.t1) || m.st[m.st.length - 1];
+  const u = t - p.t0;
+  if (art === "s") return p.s0 + p.v0 * u + p.a / 2 * u * u;
+  if (art === "v") return p.v0 + p.a * u;
+  return p.a;
+}
+function schritt(span) { for (const k of [0.5, 1, 2, 5, 10, 20]) if (span / k <= 7) return k; return 50; }
+
+const FARBE = { s: "#3f6fae", v: "#3d8f6f", a: "#e2653f" };
+const ACHSE = { s: "s in m", v: "v in m/s", a: "a in m/s²" };
+
+function zeichne(m, art, verdeckt) {
+  const W = 680, H = 300, L = 62, R = 22, O = 18, U = 46;
+  const proben = []; // Abschnittsweise, damit Sprünge (a, v) als getrennte Stücke erscheinen
+  for (const p of m.st) {
+    const pkt = [];
+    for (let i = 0; i <= 40; i++) { const t = p.t0 + (p.t1 - p.t0) * i / 40; pkt.push([t, wert({ st: [p] }, art, t)]); }
+    proben.push(pkt);
+  }
+  const ys = proben.flat().map(q => q[1]);
+  let ymin = Math.min(0, ...ys), ymax = Math.max(0, ...ys);
+  if (ymax - ymin < 1e-9) ymax = 1;
+  const pad = (ymax - ymin) * 0.12; ymax += pad; if (ymin < 0) ymin -= pad;
+  const X = t => L + t / m.T * (W - L - R), Y = y => O + (ymax - y) / (ymax - ymin) * (H - O - U);
+  let g = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${verdeckt ? "Diagramm ohne Beschriftung der Hochachse" : "t-" + art + "-Diagramm"}">`;
+  const tk = m.T <= 8 ? 1 : 2, yk = schritt(ymax - ymin);
+  for (let t = 0; t <= m.T + 1e-9; t += tk) g += `<line x1="${X(t)}" y1="${O}" x2="${X(t)}" y2="${H - U}" stroke="#eee9df"/>` + `<text x="${X(t)}" y="${H - U + 20}" text-anchor="middle" font-size="14" fill="#6f6b78">${t}</text>`;
+  if (!verdeckt) for (let y = Math.ceil(ymin / yk) * yk; y <= ymax + 1e-9; y += yk) {
+    g += `<line x1="${L}" y1="${Y(y)}" x2="${W - R}" y2="${Y(y)}" stroke="#eee9df"/>` + `<text x="${L - 8}" y="${Y(y) + 5}" text-anchor="end" font-size="14" fill="#6f6b78">${String(+y.toFixed(2)).replace(".", ",")}</text>`;
+  }
+  // Abschnittsgrenzen
+  for (const p of m.st.slice(1)) g += `<line x1="${X(p.t0)}" y1="${O}" x2="${X(p.t0)}" y2="${H - U}" stroke="#cfc9bc" stroke-dasharray="4 5"/>`;
+  // Achsen
+  g += `<line x1="${L}" y1="${Y(0)}" x2="${W - R + 6}" y2="${Y(0)}" stroke="#2b2b33" stroke-width="1.6"/><path d="M${W - R + 8} ${Y(0)} l-9 -4.5 v9z" fill="#2b2b33"/>`;
+  g += `<line x1="${L}" y1="${H - U}" x2="${L}" y2="${O - 6}" stroke="#2b2b33" stroke-width="1.6"/><path d="M${L} ${O - 8} l-4.5 9 h9z" fill="#2b2b33"/>`;
+  g += `<text x="${W - R}" y="${Y(0) - 8}" text-anchor="end" font-size="15" font-weight="600" fill="#2b2b33">t in s</text>`;
+  g += `<text x="${L + 8}" y="${O + 4}" font-size="15" font-weight="600" fill="#2b2b33">${verdeckt ? "?" : ACHSE[art]}</text>`;
+  if (Y(0) < H - U - 2) g += `<text x="${X(0) + 4}" y="${H - U + 20}" font-size="14" fill="#6f6b78"></text>`;
+  // Graph
+  const farbe = verdeckt ? "#2b2b33" : FARBE[art];
+  proben.forEach((pkt, i) => {
+    g += `<polyline points="${pkt.map(q => X(q[0]).toFixed(1) + "," + Y(q[1]).toFixed(1)).join(" ")}" fill="none" stroke="${farbe}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const nx = proben[i + 1];
+    if (nx && Math.abs(nx[0][1] - pkt[pkt.length - 1][1]) > 1e-6)
+      g += `<line x1="${X(nx[0][0])}" y1="${Y(pkt[pkt.length - 1][1])}" x2="${X(nx[0][0])}" y2="${Y(nx[0][1])}" stroke="${farbe}" stroke-width="1.4" stroke-dasharray="3 4"/>`;
+  });
+  return g + "</svg>";
+}
+
+/* Aufgaben: art s/v/a, verdeckt = Hochachse ohne Beschriftung; r = richtige Beschreibung, f = zwei falsche */
+const AUFGABEN = [
+  { art: "s", ab: [{ d: 4, v: 2 }, { d: 2, v: 0 }, { d: 4, v: 1 }],
+    r: "Der Körper bewegt sich 4 s gleichförmig, steht dann 2 s still und bewegt sich danach langsamer gleichförmig weiter.",
+    f: ["Der Körper beschleunigt 4 s gleichmäßig, fährt 2 s mit konstanter Geschwindigkeit und beschleunigt dann schwächer weiter.",
+        "Der Körper bewegt sich 4 s gleichförmig, bremst 2 s lang ab und fährt danach schneller weiter."],
+    w: "Im t-s-Diagramm ist die Steigung die Geschwindigkeit. Gerade Stücke heißen: konstante Geschwindigkeit. Das waagerechte Stück heißt: Der Ort ändert sich nicht, also Stillstand. Das letzte Stück ist flacher, also langsamer (1 m/s statt 2 m/s)." },
+  { art: "v", ab: [{ d: 4, v: 0, a: 2 }, { d: 2 }, { d: 4, a: 1 }],
+    r: "Der Körper beschleunigt 4 s gleichmäßig, fährt 2 s mit konstanter Geschwindigkeit und beschleunigt dann schwächer weiter.",
+    f: ["Der Körper bewegt sich 4 s gleichförmig, steht dann 2 s still und bewegt sich danach langsamer weiter.",
+        "Der Körper beschleunigt 4 s, bremst dann 2 s lang und beschleunigt danach wieder."],
+    w: "Hier steht v an der Hochachse. Die Steigung ist die Beschleunigung. Das waagerechte Stück bei 8 m/s heißt: Die Geschwindigkeit bleibt gleich, der Körper fährt. Stillstand wäre v = 0. Das letzte Stück ist flacher: kleinere Beschleunigung (1 m/s² statt 2 m/s²)." },
+  { art: "a", ab: [{ d: 4, v: 0, a: 2 }, { d: 2 }, { d: 4, a: 1 }], hinweis: "Der Körper startet aus dem Stand.",
+    r: "Er beschleunigt 4 s mit 2 m/s², fährt dann 2 s mit konstanter Geschwindigkeit und beschleunigt danach mit 1 m/s² weiter.",
+    f: ["Er beschleunigt 4 s, steht dann 2 s still und fährt danach langsamer weiter.",
+        "Seine Geschwindigkeit ist 4 s konstant, dann null und danach wieder konstant, aber kleiner."],
+    w: "Das t-a-Diagramm zeigt, wie schnell sich die Geschwindigkeit ändert, nicht die Geschwindigkeit selbst. a = 0 heißt: v ändert sich nicht. Der Körper fährt also mit den erreichten 8 m/s weiter. Es ist dieselbe Bewegung wie in Aufgabe 2." },
+  { art: "a", verdeckt: true, ab: [{ d: 3, v: 0, a: 1.5 }, { d: 3 }, { d: 3, a: -1 }],
+    frage: "Die Hochachse ist nicht beschriftet. Welches Diagramm kann das sein?",
+    r: "Nur ein t-a-Diagramm.",
+    f: ["Nur ein t-v-Diagramm.", "Ein t-s-Diagramm oder ein t-v-Diagramm."],
+    w: "Der Graph springt. Ort und Geschwindigkeit können nicht springen: Kein Körper ist in null Sekunden woanders oder plötzlich schneller. Die Beschleunigung dagegen kann sich sofort ändern, zum Beispiel wenn man Gas gibt oder bremst. Ein Graph aus waagerechten Stücken mit Sprüngen ist deshalb ein t-a-Diagramm." },
+  { art: "v", ab: [{ d: 3, v: 10 }, { d: 5, a: -2 }, { d: 2 }],
+    r: "Er fährt 3 s gleichförmig, bremst dann 5 s gleichmäßig bis zum Stillstand und steht danach.",
+    f: ["Er fährt 3 s gleichförmig und kehrt danach gleichförmig zum Startpunkt zurück.",
+        "Er fährt 3 s gleichförmig, bremst und fährt in den letzten 2 s rückwärts."],
+    w: "Die fallende Gerade heißt: v nimmt gleichmäßig ab, a = −2 m/s². Bei 8 s erreicht der Graph v = 0 und bleibt dort: Stillstand. Rückwärts fährt der Körper nur, wenn der Graph unter der t-Achse liegt." },
+  { art: "s", ab: [{ d: 4, v: 0, a: 1 }, { d: 4 }],
+    r: "Er beschleunigt 4 s gleichmäßig aus dem Stand und fährt danach gleichförmig weiter.",
+    f: ["Er bewegt sich zuerst gleichförmig und beschleunigt danach gleichmäßig.",
+        "Er wird zuerst langsamer und fährt danach gleichförmig weiter."],
+    w: "Am Anfang ist der Graph flach und wird immer steiler: Die Geschwindigkeit wächst. Das ist das gekrümmte Stück einer beschleunigten Bewegung (s = ½·a·t²). Danach folgt eine Gerade: konstante Geschwindigkeit. Der Übergang hat keinen Knick, weil die Geschwindigkeit nicht springt." },
+  { art: "s", ab: [{ d: 3, v: 6 }, { d: 4, a: -1.5 }, { d: 3 }],
+    r: "Er fährt 3 s gleichförmig, bremst dann 4 s gleichmäßig bis zum Stillstand und steht danach.",
+    f: ["Er beschleunigt 3 s gleichmäßig, bremst dann ab und fährt mit konstanter Geschwindigkeit weiter.",
+        "Er fährt 3 s gleichförmig, beschleunigt dann 4 s und fährt danach gleichförmig weiter."],
+    w: "Erst eine Gerade: konstante Geschwindigkeit. Dann wird der Graph immer flacher: Die Geschwindigkeit nimmt ab, der Körper bremst. Am Ende ist er waagerecht: Stillstand bei s = 30 m. Die erste falsche Antwort liest das Diagramm wie ein t-v-Diagramm." },
+  { art: "s", verdeckt: true, ab: [{ d: 4, v: 0, a: 1 }, { d: 4 }],
+    frage: "Die Hochachse ist nicht beschriftet. Welches Diagramm kann das sein, wenn die Beschleunigung in jedem Abschnitt konstant ist?",
+    r: "Nur ein t-s-Diagramm.",
+    f: ["Nur ein t-v-Diagramm.", "Ein t-v-Diagramm oder ein t-a-Diagramm."],
+    w: "Der Graph ist am Anfang gekrümmt. Bei konstanter Beschleunigung ist das t-v-Diagramm in jedem Abschnitt eine Gerade und das t-a-Diagramm waagerecht. Gekrümmte Stücke (Parabeln) gibt es nur im t-s-Diagramm." },
+  { art: "v", ab: [{ d: 3, v: 3 }, { d: 4, a: -1.5 }, { d: 3 }],
+    r: "Er fährt vorwärts, bremst, kehrt nach 5 s um, wird rückwärts schneller und fährt zuletzt gleichförmig rückwärts.",
+    f: ["Er fährt vorwärts und bremst bis zum Stillstand. Danach steht er.",
+        "Er fährt vorwärts und ist ab der 3. Sekunde rückwärts unterwegs."],
+    w: "Unter der t-Achse ist v negativ, der Körper fährt also rückwärts. Er kehrt dort um, wo der Graph die Achse schneidet: bei 5 s. Die Gerade läuft ohne Knick durch die Achse, die Beschleunigung bleibt dabei −1,5 m/s². Ab 7 s ist v = −3 m/s konstant." },
+  { art: "a", ab: [{ d: 3, v: 6, a: -2 }, { d: 3 }], hinweis: "Zu Beginn fährt der Körper mit 6 m/s.",
+    r: "Er bremst 3 s gleichmäßig bis zum Stillstand und bleibt dann stehen.",
+    f: ["Er bremst 3 s lang und fährt dann gleichförmig mit 6 m/s weiter.",
+        "Er fährt 3 s rückwärts und steht danach."],
+    w: "Nach 3 s gilt v = 6 m/s − 2 m/s² · 3 s = 0. Danach ist a = 0: Die Geschwindigkeit bleibt null, der Körper steht. Ein negatives a heißt hier „bremsen“, nicht „rückwärts“." },
+  { art: "v", ab: [{ d: 3, v: 0, a: 2 }, { d: 3, a: -2 }],
+    r: "Er beschleunigt 3 s gleichmäßig und bremst danach 3 s gleichmäßig bis zum Stillstand.",
+    f: ["Er fährt 3 s vom Start weg und kehrt danach zum Startpunkt zurück.",
+        "Er beschleunigt 3 s und fährt danach 3 s rückwärts."],
+    w: "Der Graph bleibt über der t-Achse, v ist also immer positiv: Der Körper fährt nur vorwärts. Die Spitze ist die höchste Geschwindigkeit (6 m/s). Die Fläche unter dem Graphen ist die Strecke: ½ · 6 s · 6 m/s = 18 m." },
+  { art: "s", ab: [{ d: 3, v: 2 }, { d: 2, v: 0 }, { d: 3, v: -2 }],
+    r: "Er fährt gleichförmig weg, steht 2 s still und kehrt dann mit dem gleichen Tempo zum Start zurück.",
+    f: ["Er beschleunigt, fährt dann gleichförmig und bremst danach bis zum Stillstand.",
+        "Er fährt weg, steht 2 s still und kehrt dann schneller zum Start zurück."],
+    w: "Die fallende Gerade bedeutet eine negative Geschwindigkeit: Der Ort wird kleiner, der Körper fährt zurück. Hin- und Rückweg sind gleich steil (6 m in 3 s), also gleich schnell: 2 m/s. Bei s = 0 ist er wieder am Start." },
+  { art: "a", ab: [{ d: 2, v: 0, a: 1 }, { d: 2 }, { d: 2, a: -1 }], hinweis: "Der Körper startet aus dem Stand.",
+    r: "Er beschleunigt 2 s, fährt 2 s gleichförmig mit 2 m/s und bremst dann bis zum Stillstand.",
+    f: ["Er fährt vorwärts, steht 2 s still und fährt dann rückwärts.",
+        "Seine Geschwindigkeit ist erst positiv, dann null und am Ende negativ."],
+    w: "Positives a: Er wird schneller, nach 2 s hat er 2 m/s. a = 0: Er fährt mit 2 m/s gleichförmig weiter. Negatives a: Er wird langsamer, nach weiteren 2 s ist v = 0. Er fährt die ganze Zeit vorwärts." },
+  { art: "v", ab: [{ d: 4, v: 0, a: 2 }, { d: 2 }, { d: 4, a: 1 }],
+    frage: "Warum besteht dieses t-v-Diagramm nur aus geraden Stücken?",
+    r: "Weil die Beschleunigung in jedem Abschnitt konstant ist.",
+    f: ["Weil sich der Körper die ganze Zeit gleichförmig bewegt.", "Weil die Geschwindigkeit nie null wird."],
+    w: "Die Steigung im t-v-Diagramm ist die Beschleunigung. Ist sie in einem Abschnitt konstant, hat der Graph dort überall dieselbe Steigung, er ist also eine Gerade. Gleichförmig wäre nur ein waagerechtes Stück." }
+];
+
+/* Zustand */
+const zustand = AUFGABEN.map(() => ({ wahl: null, geprueft: false, richtig: false }));
+const reihen = AUFGABEN.map(a => {
+  const o = [{ t: a.r, ok: true }, ...a.f.map(t => ({ t, ok: false }))];
+  for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+  return o;
+});
+let akt = 0;
+const NAME = { s: "t-s-Diagramm", v: "t-v-Diagramm", a: "t-a-Diagramm" };
+
+function leiste() {
+  const fertig = zustand.filter(z => z.geprueft).length, gut = zustand.filter(z => z.richtig).length;
+  document.getElementById("balken").style.width = (fertig / AUFGABEN.length * 100) + "%";
+  document.getElementById("zaehler").textContent = `${gut} von ${AUFGABEN.length} richtig · ${fertig} bearbeitet`;
+  document.getElementById("uebersicht").innerHTML = AUFGABEN.map((_, i) =>
+    `<button class="${i === akt ? "akt " : ""}${zustand[i].geprueft ? (zustand[i].richtig ? "ok" : "nein") : ""}" data-i="${i}" aria-label="Aufgabe ${i + 1}">${i + 1}</button>`).join("");
+  document.querySelectorAll("#uebersicht button").forEach(b => b.onclick = () => { akt = +b.dataset.i; zeige(); });
+}
+
+function zeige() {
+  document.getElementById("ende").hidden = true;
+  const box = document.getElementById("aufgabe"); box.hidden = false;
+  const a = AUFGABEN[akt], z = zustand[akt], m = modell(a.ab);
+  const pille = a.verdeckt ? `<span class="pille p-q">Diagramm erkennen</span>` : `<span class="pille p-${a.art}">${NAME[a.art]}</span>`;
+  const frage = a.frage || "Welche Beschreibung passt zu diesem Diagramm?";
+  box.innerHTML = `${pille}
+    <h2>Aufgabe ${akt + 1}: ${frage}</h2>
+    ${a.hinweis ? `<p class="hinweis">${a.hinweis}</p>` : ""}
+    <div class="graph">${zeichne(m, a.art, a.verdeckt)}</div>
+    <fieldset class="wahl">
+      <legend class="hinweis" style="padding:0">Kreuze eine Beschreibung an.</legend>
+      ${reihen[akt].map((o, i) => `<label><input type="radio" name="w" value="${i}" ${z.wahl === i ? "checked" : ""} ${z.geprueft ? "disabled" : ""}><span>${o.t}</span></label>`).join("")}
+    </fieldset>
+    <div class="meldung" id="meldung"></div>
+    <div class="knoepfe">
+      <button class="knopf voll" id="pruefen" ${z.wahl === null || z.geprueft ? "disabled" : ""}>Prüfen</button>
+      <button class="knopf" id="zurueck" ${akt === 0 ? "disabled" : ""}>Zurück</button>
+      <button class="knopf" id="weiter">${akt === AUFGABEN.length - 1 ? "Auswertung" : "Weiter"}</button>
+    </div>`;
+  const labels = [...box.querySelectorAll(".wahl label")];
+  labels.forEach((lb, i) => {
+    lb.querySelector("input").onchange = () => { z.wahl = i; labels.forEach(x => x.classList.remove("gewaehlt")); lb.classList.add("gewaehlt"); box.querySelector("#pruefen").disabled = false; };
+    if (z.wahl === i && !z.geprueft) lb.classList.add("gewaehlt");
+  });
+  box.querySelector("#pruefen").onclick = () => { z.geprueft = true; z.richtig = reihen[akt][z.wahl].ok; zeige(); };
+  box.querySelector("#zurueck").onclick = () => { akt--; zeige(); };
+  box.querySelector("#weiter").onclick = () => { if (akt < AUFGABEN.length - 1) { akt++; zeige(); } else auswertung(); };
+  if (z.geprueft) {
+    labels.forEach((lb, i) => { if (reihen[akt][i].ok) lb.classList.add("ok"); else if (i === z.wahl) lb.classList.add("nein"); });
+    const me = box.querySelector("#meldung");
+    me.innerHTML = (z.richtig ? `<b class="r">Richtig.</b> ` : `<b class="f">Nicht ganz.</b> Die grün markierte Beschreibung passt. `) + a.w;
+    me.classList.add("zeigen");
+  }
+  leiste();
+}
+
+function auswertung() {
+  document.getElementById("aufgabe").hidden = true;
+  const e = document.getElementById("ende"); e.hidden = false;
+  const gut = zustand.filter(z => z.richtig).length, falsch = zustand.map((z, i) => (!z.richtig ? i : -1)).filter(i => i >= 0);
+  const nachArt = { s: [0, 0], v: [0, 0], a: [0, 0] };
+  AUFGABEN.forEach((a, i) => { if (!a.verdeckt) { nachArt[a.art][1]++; if (zustand[i].richtig) nachArt[a.art][0]++; } });
+  e.innerHTML = `<h2>Auswertung: ${gut} von ${AUFGABEN.length} richtig</h2>
+    <p>t-s-Diagramme: ${nachArt.s[0]} von ${nachArt.s[1]} · t-v-Diagramme: ${nachArt.v[0]} von ${nachArt.v[1]} · t-a-Diagramme: ${nachArt.a[0]} von ${nachArt.a[1]}</p>
+    <p class="hinweis">${falsch.length ? "Lies die Merkregeln oben noch einmal und wiederhole die rot markierten Aufgaben. Die Antworten werden dabei neu gemischt." : "Alles richtig. Du kannst alle drei Diagrammarten sicher lesen."}</p>
+    <div class="knoepfe">${falsch.length ? `<button class="knopf voll" id="nochmal">Falsche wiederholen (${falsch.length})</button>` : ""}<button class="knopf" id="neu">Alles neu beginnen</button></div>`;
+  const mische = i => { const o = reihen[i]; for (let k = o.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [o[k], o[j]] = [o[j], o[k]]; } };
+  const nm = e.querySelector("#nochmal");
+  if (nm) nm.onclick = () => { falsch.forEach(i => { zustand[i] = { wahl: null, geprueft: false, richtig: false }; mische(i); }); akt = falsch[0]; zeige(); };
+  e.querySelector("#neu").onclick = () => { zustand.forEach((_, i) => { zustand[i] = { wahl: null, geprueft: false, richtig: false }; mische(i); }); akt = 0; zeige(); };
+  leiste();
+}
+
+zeige();
+</script>
+</body>
+</html>
