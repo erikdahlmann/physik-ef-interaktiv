@@ -71,6 +71,7 @@ button,input,select{font:inherit;color:inherit}
 .br>span:first-child{border-bottom:1.6px solid currentColor;padding:0 .3em 1px}
 .br>span:last-child{padding:1px .3em 0}
 .fz{display:block;margin:8px 0;font-size:19px;overflow-x:auto;white-space:nowrap;padding:2px 0}
+.fz.klein{white-space:normal}
 .heft{font-size:24px;background:linear-gradient(#e9eef4 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#e9eef4 1px,transparent 1px) 0 0/24px 24px,#fff;border:1px solid var(--linie);border-radius:14px;padding:16px 20px;margin:12px 0}
 .zeile{display:flex;align-items:center;gap:26px;min-height:62px}
 .zeile .gl{min-width:190px}
@@ -135,7 +136,7 @@ const MS2 = br("m", "s²");
 const fmt = (x, n = 2) => { const r = +x.toFixed(n); return r.toLocaleString("de-DE", { maximumFractionDigits: n }).replace(/\./g, "\u202f"); };
 /* "1.200" kann 1200 oder 1,2 heißen: beide Lesarten gelten */
 function zahlen(s) {
-  s = s.trim().replace(/[\s\u202f']/g, "").replace("−", "-");
+  s = s.trim().replace(/[\s\u202f']/g, "").replace("−", "-").replace(/[a-zA-Z²/]+$/, "");
   if (!s) return [];
   const r = [];
   if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) r.push(parseFloat(s.replace(/\./g, "").replace(",", ".")));
@@ -268,10 +269,11 @@ const mitE = (k, x) => k === "a" ? `${fmt(x)} ${MS2}` : `${fmt(x)} ${SI[k]}`;
 function ergebnis(a) { return a.l ?? (a.g === "F" ? a.m * a.a : a.g === "m" ? a.F / a.a : a.F / a.m); }
 function musterloesung(a) {
   if (a.lsg) return a.lsg.map(z => `<span class="fz">${z}</span>`).join("");
-  const l = ergebnis(a), um = Object.entries(a.ab || {}).map(([k, v]) => `${k} = ${v} = ${mitE(k, a[k])}`);
+  const l = ergebnis(a); a = { ...a, [a.g]: l }; /* alle drei Größen belegt */
+  const um = Object.entries(a.ab || {}).map(([k, v]) => `${k} = ${v} = ${mitE(k, a[k])}`);
   const e = { F: `${mitE("m", a.m)} · ${mitE("a", a.a)}`, m: br(mitE("F", a.F), `${fmt(a.a)} m/s²`), a: br(mitE("F", a.F), mitE("m", a.m)) }[a.g];
   const ep = { F: `kg · ${MS2} = N`, m: `${br("N", "m/s²")} = ${br("kg · m/s²", "m/s²")} = kg`, a: `${br("N", "kg")} = ${br("kg · m", "kg · s²")} = ${MS2}` }[a.g];
-  return (a.g === "F" ? "" : `<span class="fz">F = m · a &nbsp; | : ${a.g === "a" ? "m" : "a"}</span>`) + `<span class="fz">${a.g} = ${FORMEL[a.g]}</span>` + um.map(u => `<span class="fz">${u}</span>`).join("") + `<span class="fz">${a.g} = ${a.g === "F" ? e : e} = <b>${mitE(a.g, l)}</b></span><span class="fz klein">Probe mit Einheiten: ${ep}</span>`;
+  return (a.g === "F" ? "" : `<span class="fz">F = m · a &nbsp; | : ${a.g === "a" ? "m" : "a"}</span>`) + `<span class="fz">${a.g} = ${FORMEL[a.g]}</span>` + um.map(u => `<span class="fz">${u}</span>`).join("") + `<span class="fz">${a.g} = ${e} = <b>${mitE(a.g, l)}</b></span><span class="fz klein">Probe mit Einheiten: ${ep}</span>`;
 }
 function zeigeRechnen(t, a, z) {
   const gef = a.s < 3, l = ergebnis(a), geg = ["F", "m", "a"].filter(k => k !== a.g);
