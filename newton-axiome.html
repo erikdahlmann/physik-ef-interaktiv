@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kraft und Gegenkraft · Physik EF</title>
+<meta name="description" content="Übungen zum zweiten und dritten newtonschen Axiom: Einheiten, Umstellen und Rechnen mit F = m · a, Kraftpfeile für Kraft und Gegenkraft zeichnen.">
+<style>
+:root{
+  --papier:#fbfaf7;--karte:#fff;--tinte:#2b2b33;--grau:#6f6b78;--linie:#e6e1d6;
+  --rot:#e2653f;--blau:#3f6fae;--gelb:#f0b429;--gruen:#3d8f6f;
+  --rot-ink:#b84a28;--blau-ink:#39639c;--gruen-ink:#2f7a5c;--sand:#fff7e8;
+  --schatten:0 14px 40px rgba(40,35,30,.10);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--papier);color:var(--tinte);font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;font-size:18px;line-height:1.55}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blau);outline-offset:2px}
+.breite{width:min(1040px,100% - 32px);margin-inline:auto}
+.marke{display:inline-block;padding:4px 14px;border-radius:999px;background:var(--tinte);color:#fff;font-size:14px;font-weight:600}
+.seitenkopf{padding:44px 0 20px}
+.seitenkopf h1{margin:14px 0 6px;font-size:clamp(30px,5vw,48px);line-height:1.05;font-weight:700}
+.seitenkopf h1 span{color:var(--rot)}
+.unterzeile{margin:0;color:var(--grau);font-size:20px;max-width:44em}
+.teile{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.teile a{text-decoration:none;font-size:15px;font-weight:600;padding:9px 16px;border-radius:999px;border:1.5px solid var(--linie);background:var(--karte);color:var(--tinte)}
+.teile a[aria-current="page"]{background:var(--tinte);border-color:var(--tinte);color:#fff}
+.kasten{background:var(--karte);border:1px solid var(--linie);border-radius:20px;padding:22px 26px;box-shadow:var(--schatten);margin-bottom:22px}
+.kasten h2{margin:0 0 8px;font-size:24px;line-height:1.2}
+.kasten p{margin:0 0 10px}
+.klein{font-size:15px;color:var(--grau)}
+.axiome{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:22px}
+.axiome .kasten{margin:0}
+.axiome .kasten h2{font-size:21px}
+.gross{font-size:26px;font-weight:700;margin:6px 0 10px!important}
+.leiste{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px}
+.fbalken{flex:1;min-width:160px;height:10px;border-radius:5px;background:var(--linie);overflow:hidden}
+.fbalken div{height:100%;width:0;transition:width .4s;background:linear-gradient(90deg,var(--gelb),var(--rot))}
+.zaehler{font-size:15px;color:var(--grau);font-weight:600}
+.uebersicht{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.uebersicht button{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--linie);background:#fff;font-size:15px;font-weight:700;color:var(--grau);cursor:pointer}
+.uebersicht button.akt{border-color:var(--tinte);color:var(--tinte)}
+.uebersicht button.ok{background:var(--gruen-ink);border-color:var(--gruen-ink);color:#fff}
+.uebersicht button.gesehen{background:var(--rot-ink);border-color:var(--rot-ink);color:#fff}
+.uebersicht button.akt.ok,.uebersicht button.akt.gesehen{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--tinte)}
+.lage{display:flex;gap:22px;align-items:flex-start}
+.lage>div{flex:1}
+.foto{width:min(300px,40%);aspect-ratio:3/2;object-fit:cover;border-radius:16px;margin-bottom:10px;background:#efece4}
+.stufe{font-size:15px;color:var(--grau);font-weight:600;margin-bottom:4px!important}
+.knoepfe{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.knopf{font-size:16px;font-weight:600;padding:10px 18px;border-radius:12px;border:1.5px solid var(--linie);background:var(--karte);cursor:pointer;min-height:44px}
+.knopf:hover{background:#f3f0e9}
+.knopf.voll{background:var(--tinte);border-color:var(--tinte);color:#fff}
+.knopf.voll:hover{background:#3c3c48}
+.knopf:disabled{opacity:.4;cursor:default}
+.knopf.an{border-color:var(--tinte);background:#f6f3ec}
+.knopf.richtig{border-color:var(--gruen);background:#ecf6f1;opacity:1}
+.knopf.falsch{border-color:var(--rot);background:#fcefe9;opacity:1}
+.meldung{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--sand)}
+.meldung:empty{display:none}
+.meldung.gut{background:#ecf6f1}.meldung.schlecht{background:#fcefe9}
+.eingabe{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.eingabe input{width:130px;padding:9px 12px;border-radius:12px;border:1.5px solid #bdb7aa;background:#fff;font-size:18px}
+.eingabe select{padding:10px 12px;border-radius:12px;border:1.5px solid #bdb7aa;background:#fff;font-size:17px}
+.eingabe .sym{min-width:2.4em;font-weight:700}
+.schritt{border-top:1px solid var(--linie);padding:14px 0 4px;margin-top:12px}
+.schritt h3{margin:0 0 6px;font-size:17px}
+.fertig{color:var(--gruen-ink);font-weight:600}
+.br{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .15em;white-space:nowrap}
+.br>span:first-child{border-bottom:1.6px solid currentColor;padding:0 .3em 1px}
+.br>span:last-child{padding:1px .3em 0}
+.fz{display:block;margin:8px 0;font-size:19px;overflow-x:auto;white-space:nowrap;padding:2px 0}
+.heft{font-size:24px;background:linear-gradient(#e9eef4 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#e9eef4 1px,transparent 1px) 0 0/24px 24px,#fff;border:1px solid var(--linie);border-radius:14px;padding:16px 20px;margin:12px 0}
+.zeile{display:flex;align-items:center;gap:26px;min-height:62px}
+.zeile .gl{min-width:190px}
+.zeile .op{color:var(--rot-ink);font-size:20px}
+.buehne{position:relative;border:1px solid var(--linie);border-radius:16px;overflow:hidden;background:#fff;margin:12px 0}
+.buehne svg{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.buehne svg.fest{touch-action:auto;cursor:default}
+.kraefte{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 0}
+.kraefte button{display:flex;gap:8px;align-items:center;text-align:left}
+.kraefte i{width:22px;height:6px;border-radius:3px;display:block;flex:none}
+.antworten{display:grid;gap:10px;margin-top:12px}
+.antworten .knopf{text-align:left;font-weight:500}
+.fuss{color:var(--grau);font-size:15px;padding:10px 0 50px}
+ol.regeln{margin:8px 0 0;padding-left:1.3em}
+@media (max-width:820px){.axiome{grid-template-columns:1fr}}
+@media (max-width:640px){.lage{flex-direction:column;gap:8px}.foto{width:100%}}
+@media (max-width:760px){body{font-size:17px}.kasten{padding:18px}.zeile{gap:14px}.zeile .gl{min-width:130px}}
+</style>
+</head>
+<body>
+<header class="breite seitenkopf">
+  <span class="marke">Physik EF · Dynamik</span>
+  <h1>Kraft und <span>Gegenkraft</span></h1>
+  <p class="unterzeile">Übungen zum zweiten und dritten newtonschen Axiom. Erst rechnest du mit F = m · a, dann zeichnest du Kraftpfeile.</p>
+  <nav class="teile" id="nav" aria-label="Teile der Übung">
+    <a href="#wiederholung">Wiederholung</a><a href="#einheiten">1 Einheiten</a><a href="#umstellen">2 Umstellen</a><a href="#rechnen">3 Rechnen</a><a href="#pfeile">4 Kraftpfeile</a>
+  </nav>
+</header>
+<main class="breite">
+
+<section id="t-wiederholung">
+  <div class="axiome">
+    <div class="kasten"><h2>1. Axiom: Trägheit</h2><p class="gross">F = 0 ⇒ v konstant</p><p>Ohne resultierende Kraft bleibt ein Körper in Ruhe oder bewegt sich geradeaus mit gleicher Geschwindigkeit weiter.</p></div>
+    <div class="kasten"><h2>2. Axiom: Grundgleichung</h2><p class="gross">F = m · a</p><p>Eine resultierende Kraft F beschleunigt einen Körper der Masse m mit a. Doppelte Kraft heißt doppelte Beschleunigung, doppelte Masse heißt halbe Beschleunigung.</p></div>
+    <div class="kasten"><h2>3. Axiom: Wechselwirkung</h2><p class="gross">F<sub>A auf B</sub> = −F<sub>B auf A</sub></p><p>Übt A eine Kraft auf B aus, dann übt B eine gleich große, entgegengesetzte Kraft auf A aus. Kurz: actio gleich reactio.</p></div>
+  </div>
+  <div class="kasten"><h2>So findest du die Gegenkraft</h2>
+    <p>Sprich den Satz und vertausche die Körper: „Die Hand drückt auf die Wand“ wird zu „Die Wand drückt auf die Hand“.</p>
+    <ol class="regeln"><li>Die Gegenkraft greift am <b>anderen</b> Körper an.</li><li>Der Pfeil ist genauso lang.</li><li>Er zeigt in die entgegengesetzte Richtung.</li></ol>
+  </div>
+  <div class="kasten"><h2>Was ist ein Newton?</h2>
+    <p>1 N ist die Kraft, die einen Körper mit 1 kg Masse um 1 m/s² beschleunigt. Das folgt aus F = m · a, wenn du nur die Einheiten einsetzt:</p>
+    <p class="gross">1 N = 1 kg · 1 <span class="br"><span>m</span><span>s²</span></span> = 1 <span class="br"><span>kg · m</span><span>s²</span></span></p>
+    <p>In die Formel gehören deshalb immer Kilogramm, m/s² und Newton. Gramm, Tonnen, Kilonewton und km/h rechnest du vorher um.</p>
+    <div class="knoepfe"><button class="knopf voll" onclick="location.hash='einheiten'">Zu den Übungen</button></div>
+  </div>
+</section>
+
+<section id="t-einheiten" hidden><div class="leiste"><div class="fbalken"><div></div></div><span class="zaehler"></span></div><div class="uebersicht" aria-label="Aufgaben"></div><div class="kasten karte"></div></section>
+<section id="t-umstellen" hidden><div class="leiste"><div class="fbalken"><div></div></div><span class="zaehler"></span></div><div class="uebersicht" aria-label="Aufgaben"></div><div class="kasten karte"></div></section>
+<section id="t-rechnen" hidden><div class="leiste"><div class="fbalken"><div></div></div><span class="zaehler"></span></div><div class="uebersicht" aria-label="Aufgaben"></div><div class="kasten karte"></div></section>
+<section id="t-pfeile" hidden><div class="leiste"><div class="fbalken"><div></div></div><span class="zaehler"></span></div><div class="uebersicht" aria-label="Aufgaben"></div><div class="kasten karte"></div></section>
+</main>
+<footer class="breite fuss">Bilder: KI-generiert (ChatGPT). Die Zeichnungen sind nicht maßstäblich, nur die Kraftpfeile sind es. Reibung und Luftwiderstand fehlen, wenn sie nicht genannt sind.</footer>
+
+<script>
+"use strict";
+/* ---------- Helfer ---------- */
+const $ = (s, w = document) => w.querySelector(s), $$ = (s, w = document) => [...w.querySelectorAll(s)];
+const br = (z, n) => `<span class="br"><span>${z}</span><span>${n}</span></span>`;
+const MS2 = br("m", "s²");
+const fmt = (x, n = 2) => { const r = +x.toFixed(n); return r.toLocaleString("de-DE", { maximumFractionDigits: n }).replace(/\./g, "\u202f"); };
+/* "1.200" kann 1200 oder 1,2 heißen: beide Lesarten gelten */
+function zahlen(s) {
+  s = s.trim().replace(/[\s\u202f']/g, "").replace("−", "-");
+  if (!s) return [];
+  const r = [];
+  if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) r.push(parseFloat(s.replace(/\./g, "").replace(",", ".")));
+  if (/^-?\d*[.,]?\d+$/.test(s) || /^-?\d+[.,]?$/.test(s)) r.push(parseFloat(s.replace(",", ".")));
+  return r.filter(x => !isNaN(x));
+}
+const nah = (x, y, tol = 0.01) => Math.abs(x - y) <= Math.abs(y) * tol + 1e-9;
+const passt = (s, y, tol) => zahlen(s).some(x => nah(x, y, tol));
+
+/* Ein Teil der Seite: Fortschritt, Nummern, Karte */
+function teil(id, liste, zeige) {
+  const w = $("#t-" + id), st = liste.map(() => ({ stand: "" }));
+  const t = { akt: 0, st, w, karte: $(".karte", w),
+    leiste() {
+      const gut = st.filter(z => z.stand === "ok").length;
+      $(".fbalken div", w).style.width = gut / liste.length * 100 + "%";
+      $(".zaehler", w).textContent = `${gut} von ${liste.length} selbst gelöst`;
+      $(".uebersicht", w).innerHTML = liste.map((_, i) => `<button class="${i === t.akt ? "akt " : ""}${st[i].stand}" data-i="${i}" aria-label="Aufgabe ${i + 1}${st[i].stand === "ok" ? ", gelöst" : st[i].stand ? ", Lösung angesehen" : ""}">${i + 1}</button>`).join("");
+      $$(".uebersicht button", w).forEach(b => b.onclick = () => t.gehe(+b.dataset.i));
+    },
+    gehe(i) { t.akt = i; t.leiste(); zeige(t, liste[i], st[i]); },
+    fertig(art) { if (!st[t.akt].stand) st[t.akt].stand = art; t.leiste(); },
+    weiter(folge, text) {
+      const letzte = t.akt === liste.length - 1;
+      return letzte ? `<button class="knopf voll" onclick="location.hash='${folge}'">${text}</button>` : `<button class="knopf voll" data-weiter>Nächste Aufgabe</button>`;
+    },
+    binde() { const b = $("[data-weiter]", t.karte); if (b) b.onclick = () => { t.gehe(t.akt + 1); w.scrollIntoView({ block: "start" }); }; }
+  };
+  t.gehe(0); return t;
+}
+const bildVon = a => `<img class="foto" src="bilder/n_${a.b}.jpg" alt="" onerror="this.remove()">`;
+function melde(el, art, html) { el.className = "meldung " + art; el.innerHTML = html; }
+
+/* ---------- 1 Einheiten ---------- */
+const EINHEITEN = [
+  { f: "Rechne um: 2,5 t = ? kg", e: "kg", l: 2500, w: "1 t = 1000 kg, also 2,5 · 1000 kg = 2500 kg." },
+  { f: "Rechne um: 430 g = ? kg", e: "kg", l: 0.43, w: "1000 g = 1 kg, also 430 : 1000 = 0,43 kg." },
+  { f: "Rechne um: 3,6 kN = ? N", e: "N", l: 3600, w: "Kilo heißt tausend: 1 kN = 1000 N." },
+  { f: "Rechne um: 72 km/h = ? m/s", e: "m/s", l: 20, w: "1 m/s = 3,6 km/h, also 72 : 3,6 = 20 m/s." },
+  { f: "Was bedeutet 1 N, in Grundeinheiten geschrieben?", o: [["1 " + br("kg · m", "s²"), 1], ["1 " + br("kg · m", "s"), 0], ["1 " + br("kg", "m · s²"), 0]], w: "Aus F = m · a folgt: Kilogramm mal m/s²." },
+  { f: `Du teilst eine Kraft in N durch eine Masse in kg. Welche Einheit hat das Ergebnis?`, o: [[MS2, 1], [br("m", "s"), 0], ["kg", 0]], w: `${br("N", "kg")} = ${br("kg · m", "kg · s²")} = ${MS2}. Das Kilogramm kürzt sich weg, übrig bleibt die Einheit der Beschleunigung.` },
+  { f: `Du teilst eine Kraft in N durch eine Beschleunigung in m/s². Welche Einheit hat das Ergebnis?`, o: [["kg", 1], ["N", 0], ["s", 0]], w: "1 N ist 1 kg · m/s². Teilst du durch m/s², bleibt kg übrig." },
+  { f: "Rechne um: 0,08 t = ? kg", e: "kg", l: 80, w: "0,08 · 1000 kg = 80 kg." },
+  { f: "Rechne um: 108 km/h = ? m/s", e: "m/s", l: 30, w: "108 : 3,6 = 30 m/s." },
+  { f: "Ein Auto hat die Masse 1,5 t und wird mit 2 m/s² beschleunigt. Welche Rechnung liefert die Kraft in Newton?", o: [["1500 · 2", 1], ["1,5 · 2", 0], ["1500 : 2", 0]], w: "1,5 t = 1500 kg, F = 1500 kg · 2 m/s² = 3000 N. Mit 1,5 käme 3 heraus, das wären Kilonewton." }
+];
+function zeigeEinheit(t, a, z) {
+  t.karte.innerHTML = `<p class="stufe">Einheiten · Aufgabe ${t.akt + 1}</p><h2>${a.f}</h2>` +
+    (a.o ? `<div class="knoepfe" data-o></div>` : `<form class="eingabe"><input inputmode="decimal" autocomplete="off" aria-label="Zahlenwert"><span>${a.e}</span><button class="knopf voll">Prüfen</button></form>`) +
+    `<div class="meldung" aria-live="polite"></div><div class="knoepfe"><button class="knopf" data-l>Lösung zeigen</button><span data-w></span></div>`;
+  const m = $(".meldung", t.karte);
+  const ende = (art, kopf) => { t.fertig(art); melde(m, art === "ok" ? "gut" : "", kopf + a.w); $("[data-l]", t.karte).hidden = true; $("[data-w]", t.karte).innerHTML = t.weiter("umstellen", "Weiter zum Umstellen"); t.binde(); };
+  if (a.o) {
+    const box = $("[data-o]", t.karte), reihe = [...a.o].sort(() => Math.random() - .5);
+    reihe.forEach(([h, ok]) => { const b = document.createElement("button"); b.className = "knopf"; b.innerHTML = h; b.onclick = () => { if (ok) { b.classList.add("richtig"); $$("button", box).forEach(x => x.disabled = true); ende("ok", "<b>Richtig.</b> "); } else { b.classList.add("falsch"); b.disabled = true; melde(m, "schlecht", "Das passt nicht. Schreib dir die Einheiten als Bruch auf und kürze."); } }; box.append(b); });
+  } else $("form", t.karte).onsubmit = e => {
+    e.preventDefault(); const s = $("input", t.karte).value, x = zahlen(s);
+    if (!x.length) return melde(m, "", "Gib eine Zahl ein, zum Beispiel 0,75.");
+    if (passt(s, a.l)) return ende("ok", "<b>Richtig.</b> ");
+    const g = x[0] / a.l;
+    melde(m, "schlecht", nah(g, 12.96) ? "Du hast mal 3,6 gerechnet. Von km/h nach m/s wird die Zahl kleiner." : [1e-3, 1e-6, 1e3, 1e6, 10, 100, .1, .01].some(q => nah(g, q)) ? "Die Ziffern stimmen, das Komma sitzt falsch. Überlege, ob die Zahl größer oder kleiner werden muss." : "Das stimmt noch nicht. Mit welcher Zahl musst du malnehmen oder teilen?");
+  };
+  $("[data-l]", t.karte).onclick = () => ende("gesehen", "");
+}
+
+/* ---------- 2 Umstellen ---------- */
+const UMSTELLEN = [
+  { ziel: "a", L: { F: 1 }, R: { m: 1, a: 1 } }, { ziel: "m", L: { F: 1 }, R: { m: 1, a: 1 } },
+  { ziel: "F", L: { a: 1 }, R: { F: 1, m: -1 } }, { ziel: "m", L: { a: 1 }, R: { F: 1, m: -1 } }, { ziel: "a", L: { m: 1 }, R: { F: 1, a: -1 } }
+];
+const hoch = n => n > 1 ? "⁰¹²³⁴⁵⁶⁷⁸⁹"[n] || "^" + n : "";
+function seite(s) {
+  const o = [], u = []; for (const k of ["F", "m", "a"]) { const n = s[k] || 0; if (n > 0) o.push(k + hoch(n)); if (n < 0) u.push(k + hoch(-n)); }
+  const z = o.join(" · ") || "1"; return u.length ? br(z, u.join(" · ")) : z;
+}
+const mal = (s, k, n) => ({ ...s, [k]: (s[k] || 0) + n });
+const allein = (s, k) => ["F", "m", "a"].every(q => (s[q] || 0) === (q === k ? 1 : 0));
+const geloest = (g, k) => (allein(g.L, k) && !g.R[k]) || (allein(g.R, k) && !g.L[k]);
+function zeigeUmstellen(t, a, z) {
+  let v = [{ L: a.L, R: a.R }];
+  t.karte.innerHTML = `<p class="stufe">Umstellen · Aufgabe ${t.akt + 1}</p><h2>Stelle nach ${a.ziel} um</h2><p>Tippe an, was du auf beiden Seiten rechnest. Am Ende soll ${a.ziel} allein auf einer Seite stehen.</p><div class="heft" aria-live="polite"></div><div class="knoepfe" data-o></div><div class="meldung" aria-live="polite"></div><div class="knoepfe" data-u></div>`;
+  const m = $(".meldung", t.karte), ops = [["· F", "F", 1], ["· m", "m", 1], ["· a", "a", 1], [": F", "F", -1], [": m", "m", -1], [": a", "a", -1]];
+  const mal_ = () => {
+    const ende = geloest(v[v.length - 1], a.ziel);
+    $(".heft", t.karte).innerHTML = v.map(g => `<div class="zeile"><span class="gl">${seite(g.L)} = ${seite(g.R)}</span><span class="op">${g.op ? "| " + g.op : ""}</span></div>`).join("");
+    $("[data-o]", t.karte).innerHTML = ops.map((o, i) => `<button class="knopf" data-i="${i}" ${ende || v.length > 6 ? "disabled" : ""}>${o[0]}</button>`).join("");
+    $$("[data-o] button", t.karte).forEach(b => b.onclick = () => { const o = ops[b.dataset.i], g = v[v.length - 1]; g.op = o[0]; v.push({ L: mal(g.L, o[1], o[2]), R: mal(g.R, o[1], o[2]) }); mal_(); });
+    $("[data-u]", t.karte).innerHTML = ende ? `<button class="knopf" data-neu>Noch einmal</button>` + t.weiter("rechnen", "Weiter zum Rechnen") : `<button class="knopf" data-z ${v.length < 2 ? "disabled" : ""}>Schritt zurück</button>`;
+    if (ende) { t.fertig("ok"); const g = v[v.length - 1], r = allein(g.L, a.ziel) ? g.R : g.L; melde(m, "gut", `<b>Richtig.</b> ${a.ziel} = ${seite(r)}`); t.binde(); $("[data-neu]", t.karte).onclick = () => { v = [{ L: a.L, R: a.R }]; mal_(); }; }
+    else {
+      const g = v[v.length - 1], u = (g.L[a.ziel] || 0) < 0 || (g.R[a.ziel] || 0) < 0;
+      if (v.length > 6) melde(m, "schlecht", "Das wird zu lang. Geh ein paar Schritte zurück."); else if (v.length > 1) melde(m, "", u ? `${a.ziel} steht noch unter dem Bruchstrich. Hol es zuerst mit „mal ${a.ziel}“ nach oben.` : `${a.ziel} steht noch nicht allein. Was stört neben ${a.ziel}, und wie wirst du es los?`); else melde(m, "", "");
+      $("[data-z]", t.karte).onclick = () => { v.pop(); delete v[v.length - 1].op; mal_(); };
+    }
+  };
+  mal_();
+}
+
+/* ---------- 3 Rechnen ---------- */
+/* F, m, a immer in Grundeinheiten; g = gesuchte Größe; ab = Angabe im Text, falls umzurechnen */
+const SI = { F: "N", m: "kg", a: "m/s²" };
+const EINH = { N: ["F", 1], kN: ["F", 1000], g: ["m", .001], kg: ["m", 1], t: ["m", 1000], "m/s²": ["a", 1], "m/s": ["v", 1], "km/h": ["v", 1] };
+const FORMEL = { F: "m · a", m: br("F", "a"), a: br("F", "m") };
+const FALSCH = { F: [br("m", "a"), br("a", "m")], m: ["F · a", br("a", "F")], a: ["F · m", br("m", "F")] };
+const NAME = { F: "die Kraft F", m: "die Masse m", a: "die Beschleunigung a" };
+const AUFGABEN = [
+  { s: 1, t: "Einkaufswagen", b: "einkaufswagen", x: "Ein Einkaufswagen mit der Masse 20 kg soll mit 1,5 m/s² beschleunigt werden. Wie stark musst du schieben?", g: "F", m: 20, a: 1.5 },
+  { s: 1, t: "Fahrrad", b: "fahrrad", x: "Eine Radfahrerin hat mit ihrem Rad zusammen die Masse 75 kg. Beim Anfahren wirkt eine Kraft von 150 N. Wie groß ist die Beschleunigung?", g: "a", F: 150, m: 75 },
+  { s: 1, t: "Bowlingkugel", b: "bowling", x: "Eine Kugel wird mit 14 N angeschoben und beschleunigt dabei mit 2 m/s². Welche Masse hat die Kugel?", g: "m", F: 14, a: 2 },
+  { s: 1, t: "Rollbrett", b: "rollbrett", x: "Ben steht auf einem Rollbrett. Zusammen haben beide die Masse 80 kg. Am Seil wird mit 200 N gezogen. Wie groß ist die Beschleunigung?", g: "a", F: 200, m: 80 },
+  { s: 2, t: "Elfmeter", b: "elfmeter", x: "Beim Schuss wird ein Fußball mit der Masse 430 g mit 500 m/s² beschleunigt. Wie groß ist die Kraft auf den Ball?", g: "F", m: .43, a: 500, ab: { m: "430 g" } },
+  { s: 2, t: "Auto", b: "auto", x: "Ein Auto mit der Masse 1,2 t beschleunigt mit 2,5 m/s². Welche Kraft ist dafür nötig?", g: "F", m: 1200, a: 2.5, ab: { m: "1,2 t" } },
+  { s: 2, t: "Passagierflugzeug", b: "flugzeug", x: "Die Triebwerke eines Flugzeugs mit der Masse 75 t schieben beim Start mit 240 kN. Wie groß ist die Beschleunigung?", g: "a", F: 240000, m: 75000, ab: { F: "240 kN", m: "75 t" } },
+  { s: 2, t: "Motorboot", b: "boot", x: "Auf ein Motorboot wirkt eine resultierende Kraft von 4,5 kN. Es beschleunigt mit 1,5 m/s². Welche Masse hat das Boot?", g: "m", F: 4500, a: 1.5, ab: { F: "4,5 kN" } },
+  { s: 3, t: "Von 0 auf 100", b: "autobahn", x: "Ein Auto mit der Masse 1400 kg beschleunigt in 8,0 s gleichmäßig aus dem Stand auf 100 km/h. Wie groß ist die resultierende Kraft?", g: "F", l: 1400 * (100 / 3.6) / 8, u: "N",
+    tipp: "Berechne zuerst a aus der Geschwindigkeitsänderung und der Zeit. Vorher rechnest du km/h in m/s um.", fehler: [[1400 * 100 / 8, "Du hast mit 100 km/h gerechnet. Rechne zuerst in m/s um."]],
+    lsg: [`a = ${br("Δv", "Δt")}`, `F = m · a = m · ${br("Δv", "Δt")}`, "Δv = 100 km/h = 27,8 m/s", `F = 1400 kg · ${br("27,8 m/s", "8,0 s")} ≈ 4861 N ≈ 4,9 kN`] },
+  { s: 3, t: "Zug bremst", b: "zug", x: "Ein Zug mit der Masse 400 t bremst gleichmäßig von 72 km/h bis zum Stand. Das dauert 40 s. Wie groß ist der Betrag der Bremskraft?", g: "F", l: 200000, u: "N",
+    tipp: "Erst a = Δv : Δt, dann F = m · a. Zwei Angaben musst du umrechnen.", fehler: [[720000, "Du hast mit 72 km/h gerechnet. Rechne zuerst in m/s um."], [200, "Du hast die Masse in Tonnen eingesetzt. Dann kommt die Kraft in kN heraus."]],
+    lsg: [`F = m · a = m · ${br("Δv", "Δt")}`, "m = 400 t = 400 000 kg, Δv = 72 km/h = 20 m/s", `F = 400 000 kg · ${br("20 m/s", "40 s")} = 200 000 N = 200 kN`] },
+  { s: 3, t: "Handballwurf", b: "handball", x: "Eine Handballerin beschleunigt einen Ball mit der Masse 450 g auf einer Strecke von 1,0 m aus der Ruhe auf 20 m/s. Wie groß ist die mittlere Kraft auf den Ball?", g: "F", l: 90, u: "N",
+    tipp: "Du kennst v und s, aber nicht t. Nimm v² = 2 · a · s und stelle nach a um.", fehler: [[90000, "Du hast die Masse in Gramm eingesetzt."], [180, "Schau auf den Faktor 2 in v² = 2 · a · s."]],
+    lsg: [`v² = 2 · a · s, also a = ${br("v²", "2 · s")}`, `F = m · a = ${br("m · v²", "2 · s")}`, `F = ${br("0,45 kg · (20 m/s)²", "2 · 1,0 m")} = 90 N`] },
+  { s: 3, t: "Raketenstart", b: "rakete", x: "Eine kleine Rakete mit der Masse 500 kg startet senkrecht nach oben. Das Triebwerk schiebt mit 8,0 kN. Wie groß ist die Beschleunigung beim Abheben? Rechne mit g = 9,81 m/s².", g: "a", l: 8000 / 500 - 9.81, u: "m/s²",
+    tipp: "In F = m · a gehört die resultierende Kraft. Neben dem Schub wirkt auch die Gewichtskraft, und zwar nach unten.", fehler: [[16, "Du hast die Gewichtskraft vergessen. Sie zieht die Rakete nach unten."]],
+    lsg: [`F<sub>res</sub> = F<sub>Schub</sub> − m · g`, `a = ${br("F<sub>res</sub>", "m")} = ${br("F<sub>Schub</sub>", "m")} − g`, `a = ${br("8000 N", "500 kg")} − 9,81 ${MS2} = 6,19 ${MS2}`] }
+];
+const opt = l => `<option value="">Einheit</option>` + l.map(e => `<option>${e}</option>`).join("");
+const mitE = (k, x) => k === "a" ? `${fmt(x)} ${MS2}` : `${fmt(x)} ${SI[k]}`;
+function ergebnis(a) { return a.l ?? (a.g === "F" ? a.m * a.a : a.g === "m" ? a.F / a.a : a.F / a.m); }
+function musterloesung(a) {
+  if (a.lsg) return a.lsg.map(z => `<span class="fz">${z}</span>`).join("");
+  const l = ergebnis(a), um = Object.entries(a.ab || {}).map(([k, v]) => `${k} = ${v} = ${mitE(k, a[k])}`);
+  const e = { F: `${mitE("m", a.m)} · ${mitE("a", a.a)}`, m: br(mitE("F", a.F), `${fmt(a.a)} m/s²`), a: br(mitE("F", a.F), mitE("m", a.m)) }[a.g];
+  const ep = { F: `kg · ${MS2} = N`, m: `${br("N", "m/s²")} = ${br("kg · m/s²", "m/s²")} = kg`, a: `${br("N", "kg")} = ${br("kg · m", "kg · s²")} = ${MS2}` }[a.g];
+  return (a.g === "F" ? "" : `<span class="fz">F = m · a &nbsp; | : ${a.g === "a" ? "m" : "a"}</span>`) + `<span class="fz">${a.g} = ${FORMEL[a.g]}</span>` + um.map(u => `<span class="fz">${u}</span>`).join("") + `<span class="fz">${a.g} = ${a.g === "F" ? e : e} = <b>${mitE(a.g, l)}</b></span><span class="fz klein">Probe mit Einheiten: ${ep}</span>`;
+}
+function zeigeRechnen(t, a, z) {
+  const gef = a.s < 3, l = ergebnis(a), geg = ["F", "m", "a"].filter(k => k !== a.g);
+  t.karte.innerHTML = `<p class="stufe">${["", "Stufe 1 · geführt", "Stufe 2 · geführt, mit Umrechnen", "Stufe 3 · ohne Führung"][a.s]}</p><div class="lage"><div><h2>${a.t}</h2><p>${a.x}</p></div>${bildVon(a)}</div><div data-s></div><div class="meldung" aria-live="polite"></div><div class="knoepfe"><button class="knopf" data-t ${a.tipp ? "" : "hidden"}>Tipp</button><button class="knopf" data-l>Lösung zeigen</button><span data-w></span></div>`;
+  const box = $("[data-s]", t.karte), m = $(".meldung", t.karte);
+  const ende = art => { t.fertig(art); melde(m, art === "ok" ? "gut" : "", (art === "ok" ? "<b>Richtig.</b> So sieht der Weg aus:" : "<b>Lösungsweg</b>") + musterloesung(a)); $("[data-l]", t.karte).hidden = $("[data-t]", t.karte).hidden = true; $$("input,select,[data-s] button", t.karte).forEach(x => x.disabled = true); $("[data-w]", t.karte).innerHTML = t.weiter("pfeile", "Weiter zu den Kraftpfeilen"); t.binde(); };
+  $("[data-l]", t.karte).onclick = () => ende("gesehen");
+  $("[data-t]", t.karte).onclick = () => melde(m, "", a.tipp);
+  const block = (h, inhalt) => { const d = document.createElement("div"); d.className = "schritt"; d.innerHTML = `<h3>${h}</h3>${inhalt}`; box.append(d); return d; };
+  const zu = (d, txt) => { d.innerHTML = `<span class="fertig">✓ ${txt}</span>`; melde(m, "", ""); };
+  const s1 = () => {
+    const d = block("Was ist gesucht?", `<div class="knoepfe" style="margin:8px 0">${["F", "m", "a"].map(k => `<button class="knopf" data-k="${k}">${NAME[k]}</button>`).join("")}</div>`);
+    $$("button", d).forEach(b => b.onclick = () => { if (b.dataset.k === a.g) { zu(d, `Gesucht ist ${NAME[a.g]}.`); s2(); } else { b.classList.add("falsch"); b.disabled = true; melde(m, "schlecht", `Nein, ${NAME[b.dataset.k]} steht schon im Text. Lies die Frage noch einmal.`); } });
+  };
+  const s2 = () => {
+    const d = block("Was ist gegeben? Trage Zahlenwert und Einheit so ein, dass du damit rechnen kannst.", `<form>${geg.map(k => `<div class="eingabe"><span class="sym">${k} =</span><input inputmode="decimal" autocomplete="off" aria-label="Zahlenwert für ${k}" data-k="${k}"><select aria-label="Einheit für ${k}">${opt(["N", "kN", "g", "kg", "t", "m/s", "m/s²"])}</select></div>`).join("")}<button class="knopf voll">Prüfen</button></form>`);
+    $("input", d).focus({ preventScroll: true });
+    $("form", d).onsubmit = e => {
+      e.preventDefault();
+      for (const r of $$(".eingabe", d)) {
+        const i = $("input", r), k = i.dataset.k, u = $("select", r).value, x = zahlen(i.value);
+        if (!x.length || !u) return melde(m, "", `Bei ${k} fehlt noch ${!x.length ? "die Zahl" : "die Einheit"}.`);
+        if (EINH[u][0] !== k) return melde(m, "schlecht", `${u} ist keine Einheit für ${NAME[k]}.`);
+        const wert = x.some(q => nah(q * EINH[u][1], a[k]));
+        if (wert && u !== SI[k]) return melde(m, "schlecht", `${k} ist richtig abgelesen, aber noch nicht in der Grundeinheit ${SI[k]}. Rechne um.`);
+        if (!wert) return melde(m, "schlecht", a.ab && a.ab[k] ? `${k} stimmt nicht. Im Text steht ${a.ab[k]}. Wie viel ${SI[k]} sind das?` : `${k} stimmt nicht. Sieh noch einmal im Text nach.`);
+      }
+      zu(d, `Gegeben: ${geg.map(k => `${k} = ${mitE(k, a[k])}`).join(", ")}`); s3();
+    };
+  };
+  const s3 = () => {
+    const w = [[FORMEL[a.g], 1], ...FALSCH[a.g].map(h => [h, 0])].sort(() => Math.random() - .5);
+    const d = block(`Stelle F = m · a nach ${a.g} um. Welche Formel stimmt?`, `<div class="knoepfe" style="margin:8px 0">${w.map(([h, o]) => `<button class="knopf" data-ok="${o}">${a.g} = ${h}</button>`).join("")}</div>`);
+    if (a.g === "F") $("h3", d).textContent = "Welche Formel brauchst du?";
+    $$("button", d).forEach(b => b.onclick = () => { if (b.dataset.ok === "1") { zu(d, `${a.g} = ${FORMEL[a.g]}`); s4(); } else { b.classList.add("falsch"); b.disabled = true; melde(m, "schlecht", a.g === "F" ? "Nein. Schau in die Wiederholung zum 2. Axiom." : `Nein. Teile beide Seiten von F = m · a durch ${a.g === "a" ? "m" : "a"}.`); } });
+  };
+  const s4 = () => {
+    const d = block(gef ? "Setze ein und rechne aus" : "Dein Ergebnis", `<form class="eingabe"><span class="sym">${a.g} =</span><input inputmode="decimal" autocomplete="off" aria-label="Zahlenwert"><select aria-label="Einheit">${opt(["N", "kN", "kg", "t", "m/s", "m/s²"])}</select><button class="knopf voll">Prüfen</button></form>`);
+    if (gef) $("input", d).focus({ preventScroll: true });
+    $("form", d).onsubmit = e => {
+      e.preventDefault(); const s = $("input", d).value, u = $("select", d).value, x = zahlen(s);
+      if (!x.length || !u) return melde(m, "", `Es fehlt noch ${!x.length ? "die Zahl" : "die Einheit"}.`);
+      if (EINH[u][0] !== a.g) return melde(m, "schlecht", `${u} passt nicht zu ${NAME[a.g]}. ${passt(s, l) ? "Die Zahl stimmt aber." : "Setze die Einheiten in die Formel ein und kürze."}`);
+      const w = x.map(q => Math.abs(q) * EINH[u][1]);
+      if (w.some(q => nah(q, l, .015))) return ende("ok");
+      const f = (a.fehler || []).find(([q]) => w.some(v => nah(v, q, .015)));
+      if (f) return melde(m, "schlecht", f[1]);
+      if (w.some(v => [1e3, 1e-3, 1e6, 1e-6].some(q => nah(v, l * q, .015)))) return melde(m, "schlecht", "Die Ziffern stimmen, aber du liegst um den Faktor 1000 daneben. Prüfe die Einheiten.");
+      melde(m, "schlecht", gef ? "Das Ergebnis stimmt nicht. Tippe die Rechnung noch einmal in den Taschenrechner." : "Das stimmt noch nicht. Der Tipp hilft dir beim Ansatz.");
+    };
+  };
+  gef ? s1() : s4();
+}
+
+/* ---------- 4 Kraftpfeile ---------- */
+const K = 30, W = 900, H = 420; /* Kästchen in Einheiten der Zeichnung */
+const strich = (d, f, b) => `<path d="${d}" fill="none" stroke="${f}" stroke-width="${b}" stroke-linecap="round" stroke-linejoin="round"/>`;
+function mensch(x, y, o) { /* x Mitte, y Fußsohle */
+  const { hemd = "#6b93c4", hose = "#4a4a58", haut = "#eab892", haar = "#5a4232", arm = [[40, 10]], bein = [[-16, 0], [16, 0]], neig = 0, blick = 1 } = o;
+  const sx = x + neig, sy = y - 128;
+  return bein.map(b => strich(`M${x} ${y - 78} L${x + b[0] * .55 + (b[2] || 0)} ${y - 40 + b[1] * .4} L${x + b[0]} ${y - 7 + b[1]} l${9 * blick} 0`, hose, 15)).join("") +
+    strich(`M${sx} ${sy + 4} L${x} ${y - 76}`, hemd, 36) +
+    `<circle cx="${sx + neig * .3}" cy="${y - 170}" r="20" fill="${haut}"/><path d="M${sx + neig * .3 - 20} ${y - 170} a20 20 0 0 1 40 0 q-${blick > 0 ? 8 : 32} -9 -40 0z" fill="${haar}"/><circle cx="${sx + neig * .3 + 10 * blick}" cy="${y - 167}" r="2.4" fill="#2b2b33"/>` +
+    arm.map(a => strich(`M${sx} ${sy + 4} L${sx + a[0]} ${sy + 4 + a[1]}`, hemd, 13) + `<circle cx="${sx + a[0]}" cy="${sy + 4 + a[1]}" r="8" fill="${haut}"/>`).join("");
+}
+const brett = (x, y) => `<rect x="${x - 48}" y="${y - 18}" width="96" height="8" rx="4" fill="#b07a45"/><circle cx="${x - 32}" cy="${y - 6}" r="6" fill="#2b2b33"/><circle cx="${x + 32}" cy="${y - 6}" r="6" fill="#2b2b33"/>`;
+const rad = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#2b2b33"/><circle cx="${x}" cy="${y}" r="${r * .45}" fill="#cfcbc2"/>`;
+const bodenSvg = y => `<rect x="0" y="${y}" width="${W}" height="${H - y}" fill="#ece5d6"/><path d="M0 ${y}H${W}" stroke="#b9ad95" stroke-width="2"/>`;
+
+/* k: Körper (Schlüssel: Name im Nominativ, Satzteil mit „am“), p: Angriffspunkte, gegeben/auftrag: Pfeile in Kästchen */
+const SZENEN = [
+  { s: 1, t: "Abstoßen von der Wand", b: "wand", x: "Lea steht auf dem Skateboard und drückt mit 200 N gegen die Wand. Der Pfeil F₁ zeigt diese Kraft. Zeichne die Gegenkraft.", mass: "50 N",
+    k: { wand: ["Wand", "an der Wand"], lea: ["Lea", "an Lea"] },
+    bild: { fest: `<rect x="0" y="40" width="150" height="320" fill="#d9c9b4"/>` + Array.from({ length: 8 }, (_, i) => `<path d="M0 ${80 + i * 40}H150 M${i % 2 ? 50 : 100} ${40 + i * 40}v40" stroke="#c4b095" stroke-width="2"/>`).join("") + bodenSvg(360), lea: brett(270, 360) + mensch(270, 342, { arm: [[-112, 0]], blick: -1, hemd: "#d98a5b" }) },
+    p: [["wand", 120, 210], ["lea", 270, 240]],
+    gegeben: [{ n: "F₁", von: "Lea", auf: "Wand", p: 0, d: [-4, 0], c: 0 }], auftrag: [{ n: "Gegenkraft zu F₁", kurz: "F₂", k: "lea", d: [4, 0], c: 0 }],
+    warum: "Lea drückt auf die Wand, also drückt die Wand auf Lea: gleich stark und in die andere Richtung. Diese Kraft beschleunigt Lea nach rechts.", geh: { lea: 1 },
+    frage: ["Warum rollt Lea los, die Wand aber nicht?", ["Die Wand ist mit dem Haus und der Erde verbunden. Bei dieser riesigen Masse ist a = F : m winzig.", "Auf die Wand wirkt gar keine Kraft.", "Die Kraft auf Lea ist größer als die Kraft auf die Wand."]] },
+  { s: 1, t: "Luftballon", b: "ballon", x: "Du lässt einen aufgeblasenen Luftballon los. Er drückt die Luft mit 0,3 N nach links heraus (F₁). Zeichne die Gegenkraft.", mass: "0,1 N",
+    k: { luft: ["Luft", "an der Luft"], ballon: ["Ballon", "am Ballon"] },
+    bild: { fest: "", luft: [160, 180, 200].map((y, i) => strich(`M385 ${180 + (i - 1) * 8} C 350 ${y} 320 ${y - 12} 290 ${y + (i - 1) * 14} S 230 ${y} 190 ${y + (i - 1) * 24}`, "#a9c4de", 5)).join(""), ballon: `<path d="M440 180 C 455 95 660 70 670 180 C 660 290 455 265 440 180z" fill="#e2653f"/><path d="M444 168 L398 158 L398 202 L444 192z" fill="#c9532f"/><path d="M590 118 q40 14 46 46" stroke="#fff" stroke-opacity=".6" stroke-width="9" fill="none" stroke-linecap="round"/>` },
+    p: [["luft", 330, 180], ["ballon", 540, 180]],
+    gegeben: [{ n: "F₁", von: "Ballon", auf: "Luft", p: 0, d: [-3, 0], c: 1 }], auftrag: [{ n: "Gegenkraft zu F₁", kurz: "F₂", k: "ballon", d: [3, 0], c: 1 }],
+    warum: "Der Ballon drückt die Luft nach links, die Luft drückt den Ballon nach rechts. So funktioniert auch ein Raketentriebwerk.", geh: { ballon: 1.2, luft: -1.2 },
+    frage: ["Eine Rakete stößt Gas aus. Funktioniert das auch im Weltall, wo keine Luft ist?", ["Ja. Die Rakete stößt sich vom ausgestoßenen Gas ab, Außenluft braucht sie nicht.", "Nein. Ohne Luft gibt es nichts, wovon sie sich abstoßen kann.", "Ja, aber nur, weil im Weltall keine Kräfte wirken."]] },
+  { s: 1, t: "Apfel und Erde", b: "apfel", x: "Die Erde zieht einen fallenden Apfel (150 g) mit rund 1,5 N an (F₁). Zeichne die Gegenkraft.", mass: "0,5 N",
+    k: { apfel: ["Apfel", "am Apfel"], erde: ["Erde", "an der Erde"] },
+    bild: { fest: `<rect width="${W}" height="${H}" fill="#f1f5fa"/>`, erde: `<circle cx="450" cy="300" r="105" fill="#7fb0d8"/><path d="M372 262 q30 -50 72 -42 q14 22 -10 34 q-8 30 -34 28 q-16 -2 -28 -20z M470 300 q40 -26 66 0 q6 40 -24 62 q-30 4 -36 -24z M400 340 q22 -6 30 14 q-6 22 -22 18z" fill="#7fae7a"/>`, apfel: `<path d="M450 74 C 430 60 420 80 424 96 C 428 114 442 116 450 110 C 458 116 472 114 476 96 C 480 80 470 60 450 74z" fill="#d4462c"/><path d="M450 74 q2 -12 8 -16" stroke="#5a4232" stroke-width="3" fill="none"/><path d="M456 64 q14 -10 20 0 q-10 10 -20 0z" fill="#3d8f6f"/>` },
+    p: [["apfel", 450, 90], ["erde", 450, 300]], lab: { apfel: [68, 0] },
+    gegeben: [{ n: "F₁", von: "Erde", auf: "Apfel", p: 0, d: [0, 3], c: 0 }], auftrag: [{ n: "Gegenkraft zu F₁", kurz: "F₂", k: "erde", d: [0, -3], c: 0 }],
+    warum: "Die Erde zieht den Apfel an, der Apfel zieht die Erde an. Beide Kräfte sind 1,5 N groß.",
+    frage: ["Warum merken wir nicht, dass sich die Erde auf den Apfel zubewegt?", ["Die Erde hat eine riesige Masse. Bei 1,5 N ist ihre Beschleunigung unmessbar klein.", "Der Apfel zieht die Erde schwächer an als die Erde den Apfel.", "Die Kraft auf die Erde und die Kraft auf den Apfel heben sich auf."]] },
+  { s: 1, t: "Zwei Magnete", b: "magnete", x: "Auf zwei Wagen liegen ein starker und ein schwacher Magnet. Der starke zieht den schwachen mit 4 N an (F₁). Zeichne die Gegenkraft.", mass: "1 N",
+    k: { gross: ["starker Magnet", "am starken Magneten"], klein: ["schwacher Magnet", "am schwachen Magneten"] },
+    bild: { fest: bodenSvg(330), gross: `<rect x="90" y="285" width="240" height="16" rx="6" fill="#8d8a96"/>${rad(130, 314, 16)}${rad(290, 314, 16)}<rect x="90" y="195" width="120" height="90" fill="#3d8f6f"/><rect x="210" y="195" width="120" height="90" fill="#e2653f"/><text x="110" y="222" class="mt">S</text><text x="311" y="222" class="mt">N</text>`, klein: `<rect x="600" y="285" width="120" height="16" rx="6" fill="#8d8a96"/>${rad(625, 314, 16)}${rad(695, 314, 16)}<rect x="605" y="225" width="55" height="60" fill="#3d8f6f"/><rect x="660" y="225" width="55" height="60" fill="#e2653f"/><text x="626" y="277" class="mt">S</text><text x="694" y="277" class="mt">N</text>` },
+    p: [["gross", 210, 240], ["klein", 660, 240]], lab: { gross: [0, -66], klein: [48, -38] },
+    gegeben: [{ n: "F₁", von: "starker", auf: "schwacher Magnet", p: 1, d: [-4, 0], c: 1 }], auftrag: [{ n: "Gegenkraft zu F₁", kurz: "F₂", k: "gross", d: [4, 0], c: 1 }],
+    warum: "Auch wenn ein Magnet stärker ist: Die beiden Kräfte sind immer gleich groß. Es gibt nur eine Wechselwirkung, und beide Magnete sind daran beteiligt.", geh: { gross: .35, klein: -1.4 },
+    frage: ["Der Wagen mit dem starken Magneten hat 0,8 kg, der andere 0,2 kg. Wie groß sind die Beschleunigungen bei 4 N?", ["5 m/s² und 20 m/s²: Der leichte Wagen wird viermal so stark beschleunigt.", "Beide 4 m/s², weil die Kräfte gleich sind.", "20 m/s² und 5 m/s²: Der schwere Wagen wird stärker beschleunigt."]] },
+  { s: 2, t: "Zwei auf Rollbrettern", b: "rollbrett", x: "Anna (mit Brett 50 kg) und Ben (mit Brett 80 kg) halten ein Seil. Nur Anna zieht, Ben hält sein Ende fest. Der Kraftmesser im Seil zeigt 200 N. Zeichne die Kräfte auf beide.", mass: "40 N",
+    k: { anna: ["Anna", "an Anna"], ben: ["Ben", "an Ben"], mess: ["Kraftmesser", "am Kraftmesser"] },
+    bild: { fest: bodenSvg(360), seil: `<path id="seil" d="M258 213H642" stroke="#a08560" stroke-width="5"/>`, mess: `<rect x="405" y="201" width="90" height="24" rx="8" fill="#fff" stroke="#6f6b78" stroke-width="2"/><path d="M450 201V180" stroke="#6f6b78" stroke-width="2"/><rect x="408" y="146" width="84" height="34" rx="8" fill="#fff" stroke="#6f6b78" stroke-width="2"/><text x="450" y="170" text-anchor="middle" font-size="20" font-weight="700" fill="#2b2b33">200 N</text>`, anna: brett(210, 360) + mensch(210, 342, { arm: [[52, -5]], hemd: "#e0a13a", haar: "#7a3f22" }), ben: brett(690, 360) + mensch(690, 342, { arm: [[-52, -5]], blick: -1, hemd: "#4f86b9" }) },
+    p: [["anna", 210, 240], ["ben", 690, 240], ["mess", 450, 210]],
+    gegeben: [], auftrag: [{ n: "Ben zieht (über das Seil) an Anna", kurz: "F₁", k: "anna", d: [5, 0], c: 0 }, { n: "Anna zieht (über das Seil) an Ben", kurz: "F₂", k: "ben", d: [-5, 0], c: 0 }],
+    warum: "Es ist egal, wer aktiv zieht. Das Seil überträgt auf beide die gleiche Kraft von 200 N, deshalb rollen beide los.", geh: { anna: 1.2, ben: -.75 },
+    frage: ["Wer wird schneller?", ["Anna: a = 200 N : 50 kg = 4 m/s². Ben schafft nur 200 N : 80 kg = 2,5 m/s².", "Ben, denn Anna zieht an ihm.", "Beide gleich, denn die Kräfte sind gleich groß."]] },
+  { s: 2, t: "Start beim Sprint", b: "sprint", x: "Eine Läuferin drückt sich beim Start mit 300 N nach hinten (links) vom Boden ab. Zeichne die waagerechten Kräfte.", mass: "60 N",
+    k: { laeuf: ["Läuferin", "an der Läuferin"], boden: ["Boden", "am Boden"] },
+    bild: { fest: "", boden: bodenSvg(345), laeuf: mensch(450, 345, { neig: 24, arm: [[44, 34], [-40, 34]], bein: [[-58, 0], [48, -34, 22]], hemd: "#3d8f6f", haar: "#2b2b33" }) },
+    p: [["laeuf", 450, 240], ["boden", 390, 360]],
+    gegeben: [], auftrag: [{ n: "Läuferin drückt auf den Boden", kurz: "F₁", k: "boden", d: [-5, 0], c: 0 }, { n: "Boden drückt auf die Läuferin", kurz: "F₂", k: "laeuf", d: [5, 0], c: 0 }],
+    warum: "Nach vorn bringt die Läuferin nur die Kraft, die der Boden auf sie ausübt. Ihre eigene Kraft wirkt auf den Boden und zeigt nach hinten.", geh: { laeuf: 1.6 },
+    frage: ["Warum kommt man auf Glatteis kaum vom Fleck?", ["Man kann den Boden kaum nach hinten drücken. Also drückt auch der Boden kaum nach vorn.", "Das Eis drückt einen nach hinten.", "Auf Eis gilt actio gleich reactio nicht."]] },
+  { s: 2, t: "LKW gegen Auto", b: "lkw", x: "Ein LKW (12 t) stößt frontal mit einem Auto (1,2 t) zusammen. In einem Moment drückt der LKW das Auto mit 120 kN nach rechts. Zeichne die Kräfte auf beide Fahrzeuge.", mass: "20 kN",
+    k: { lkw: ["LKW", "am LKW"], auto: ["Auto", "am Auto"] },
+    bild: { fest: bodenSvg(345), lkw: `<rect x="60" y="130" width="280" height="180" rx="6" fill="#7d97b5"/><path d="M346 190 h70 q20 2 24 40 l4 80 h-98z" fill="#39639c"/><path d="M362 204 h48 q12 2 16 36 h-64z" fill="#dbe8f4"/>${rad(120, 318, 27)}${rad(190, 318, 27)}${rad(390, 318, 27)}`, auto: `<path d="M452 312 v-32 q6 -18 60 -22 q34 -40 68 -42 h70 q32 4 52 46 q36 4 38 24 v26z" fill="#e2653f"/><path d="M534 256 q22 -26 48 -28 h14 v28z M606 228 h40 q18 4 32 28 h-72z" fill="#fbe9dd"/>${rad(510, 320, 25)}${rad(680, 320, 25)}<path d="M446 236 l14 -14 M448 250 l22 -8 M446 222 l6 -20" stroke="#f0b429" stroke-width="5" stroke-linecap="round"/>` },
+    p: [["lkw", 240, 240], ["auto", 600, 270]],
+    gegeben: [], auftrag: [{ n: "LKW drückt auf das Auto", kurz: "F₁", k: "auto", d: [6, 0], c: 0 }, { n: "Auto drückt auf den LKW", kurz: "F₂", k: "lkw", d: [-6, 0], c: 0 }],
+    warum: "Beide Kräfte sind gleich groß, auch wenn der LKW zehnmal so schwer ist.",
+    frage: ["Warum ist der Unfall für die Menschen im Auto trotzdem schlimmer?", ["Das Auto hat weniger Masse, seine Beschleunigung ist zehnmal so groß (100 m/s² statt 10 m/s²).", "Der LKW übt die größere Kraft aus.", "Auf den LKW wirkt beim Stoß keine Kraft."]] },
+  { s: 3, t: "Das Buch auf dem Tisch", b: "buch", x: "Ein Buch liegt auf dem Tisch. Die Erde zieht es mit 10 N nach unten (F₁), der Tisch drückt es mit 10 N nach oben (F₂). Zeichne zu beiden Kräften die Gegenkraft.", mass: "2,5 N",
+    k: { buch: ["Buch", "am Buch"], tisch: ["Tisch", "am Tisch"], erde: ["Erde", "an der Erde"] },
+    bild: { fest: "", erde: `<path d="M0 372 Q450 336 900 372 V420 H0z" fill="#a9c79f"/>`, tisch: `<rect x="215" y="228" width="470" height="20" rx="5" fill="#b07a45"/><path d="M245 248 V352 M655 248 V352" stroke="#93622f" stroke-width="16"/>`, buch: `<rect x="378" y="192" width="144" height="36" rx="5" fill="#39639c"/><path d="M386 220 h136 M386 213 h136" stroke="#fff" stroke-width="3"/>` },
+    p: [["buch", 420, 210], ["buch", 480, 210], ["tisch", 570, 240], ["erde", 330, 390]], lab: { buch: [-76, 0], tisch: [50, 32], erde: [-54, 0] },
+    gegeben: [{ n: "F₁", von: "Erde", auf: "Buch", p: 0, d: [0, 4], c: 0 }, { n: "F₂", von: "Tisch", auf: "Buch", p: 1, d: [0, -4], c: 1 }],
+    auftrag: [{ n: "Gegenkraft zu F₁", kurz: "F₃", k: "erde", d: [0, -4], c: 0 }, { n: "Gegenkraft zu F₂", kurz: "F₄", k: "tisch", d: [0, 4], c: 1 }],
+    warum: "Vertausche die Körper: Die Erde zieht das Buch an, also zieht das Buch die Erde an. Der Tisch drückt auf das Buch, also drückt das Buch auf den Tisch.",
+    frage: ["F₁ und F₂ sind gleich groß und entgegengesetzt. Sind sie Kraft und Gegenkraft?", ["Nein. Beide wirken auf das Buch. Sie sind im Kräftegleichgewicht, darum bleibt das Buch liegen.", "Ja, denn sie sind gleich groß und entgegengesetzt.", "Ja, aber nur, solange das Buch ruht."]] },
+  { s: 3, t: "Mia zieht den Schlitten", b: "schlitten", x: "Mia zieht den Schlitten mit 120 N nach rechts (F₁). Der Boden drückt Mia mit 200 N nach rechts (F₂), weil sie sich abstößt. Zeichne zu beiden Kräften die Gegenkraft.", mass: "40 N",
+    k: { schl: ["Schlitten", "am Schlitten"], mia: ["Mia", "an Mia"], boden: ["Boden", "am Boden"] },
+    bild: { fest: "", boden: `<rect x="0" y="360" width="900" height="60" fill="#eaf1f8"/><path d="M0 360H900" stroke="#b7c9dc" stroke-width="2"/>`, schl: `<path d="M150 350 H300 q26 0 26 -34" fill="none" stroke="#93622f" stroke-width="8" stroke-linecap="round"/><path d="M180 350 v-34 M270 350 v-34" stroke="#93622f" stroke-width="7"/><rect x="145" y="306" width="170" height="13" rx="5" fill="#b07a45"/><path d="M322 316 L548 250" stroke="#a08560" stroke-width="4"/>`, mia: mensch(600, 360, { neig: 14, arm: [[-64, 10]], bein: [[-40, 0], [34, -4]], hemd: "#c2557a", haar: "#7a3f22" }) },
+    p: [["schl", 210, 300], ["mia", 600, 240], ["mia", 600, 330], ["boden", 600, 390]], lab: { boden: [56, 0] },
+    gegeben: [{ n: "F₁", von: "Mia", auf: "Schlitten", p: 0, d: [3, 0], c: 0 }, { n: "F₂", von: "Boden", auf: "Mia", p: 2, d: [5, 0], c: 1 }],
+    auftrag: [{ n: "Gegenkraft zu F₁", kurz: "F₃", k: "mia", d: [-3, 0], c: 0 }, { n: "Gegenkraft zu F₂", kurz: "F₄", k: "boden", d: [-5, 0], c: 1 }],
+    warum: "Der Schlitten zieht Mia mit 120 N zurück. Der Boden schiebt sie mit 200 N vorwärts. Auf Mia wirken also zusammen 80 N nach rechts. Das Seil ist leicht schräg gezeichnet, gerechnet wird nur waagerecht.", geh: { schl: .7, mia: .7 },
+    frage: ["Der Schlitten zieht genauso stark an Mia wie sie an ihm. Warum fahren die beiden trotzdem los?", ["Die beiden Kräfte wirken auf verschiedene Körper. Ob Mia losläuft, entscheiden nur die Kräfte auf Mia, und da ist der Boden stärker.", "Mia zieht am Anfang kurz stärker als der Schlitten.", "Die Gegenkraft wirkt erst, wenn der Schlitten rollt."]] },
+  { s: 3, t: "Der Aufzug fährt an", b: "aufzug", x: "Tom (60 kg) steht in einem Aufzug, der mit a = 2 m/s² nach oben anfährt. Seine Gewichtskraft F₁ ist 600 N groß (g gerundet auf 10 m/s²). Berechne, wie stark der Boden auf Tom drückt. Zeichne dann diese Kraft und ihre Gegenkraft.", mass: "240 N",
+    k: { tom: ["Tom", "an Tom"], boden: ["Aufzugboden", "am Aufzugboden"] },
+    bild: { fest: `<path d="M450 0V40" stroke="#6f6b78" stroke-width="5"/><rect x="300" y="40" width="300" height="272" fill="#f3f0e9" stroke="#8d8a96" stroke-width="6"/><path d="M690 250V130m-16 22l16 -24l16 24" fill="none" stroke="#6f6b78" stroke-width="5" stroke-linecap="round"/><text x="716" y="196" font-size="18" font-weight="600" fill="#6f6b78">a = 2 m/s²</text>`, boden: `<rect x="297" y="290" width="306" height="24" fill="#8d8a96"/>`, tom: mensch(420, 290, { arm: [[-26, 48], [26, 48]], hemd: "#4f86b9" }) },
+    p: [["tom", 405, 210], ["tom", 435, 210], ["boden", 525, 300]], lab: { tom: [-62, 0], boden: [-4, -30] },
+    gegeben: [{ n: "F₁", von: "Erde", auf: "Tom", p: 0, d: [0, 2.5], c: 2 }],
+    auftrag: [{ n: "Boden drückt auf Tom", kurz: "F₂", k: "tom", d: [0, -3], c: 0 }, { n: "Tom drückt auf den Boden", kurz: "F₃", k: "boden", d: [0, 3], c: 0 }],
+    tipp: "Nach oben wirkt F₂, nach unten F₁. Die resultierende Kraft F₂ − F₁ beschleunigt Tom: F₂ − F₁ = m · a.",
+    warum: `F₂ − F₁ = m · a, also F₂ = F₁ + m · a = 600 N + 60 kg · 2 m/s² = 720 N. Das sind 3 Kästchen. Tom drückt genauso stark auf den Boden, eine Waage würde jetzt 72 kg anzeigen.`,
+    frage: ["Danach fährt der Aufzug mit konstanter Geschwindigkeit nach oben. Wie groß ist die Kraft des Bodens auf Tom jetzt?", ["600 N. Bei a = 0 ist die resultierende Kraft null (1. Axiom).", "720 N, denn der Aufzug fährt weiter nach oben.", "Größer als 720 N, denn er ist jetzt schneller."]] }
+];
+const FARBE = ["#b84a28", "#2c5a99", "#6f6b78"];
+function pfeil(x, y, dx, dy, c, name, unsicher) {
+  const L = Math.hypot(dx, dy); if (L < 1) return "";
+  const ux = dx / L, uy = dy / L, ex = x + dx, ey = y + dy, b = Math.min(20, L * .6), q = b * .5, hx = ex - ux * b, hy = ey - uy * b;
+  const senk = Math.abs(uy) > Math.abs(ux), tx = senk ? ex + 14 : x + dx * .55, ty = senk ? ey + (uy > 0 ? -2 : 14) : y - 15;
+  return `<path d="M${x} ${y}L${hx} ${hy}" stroke="#fff" stroke-width="12"/><path d="M${x} ${y}L${hx + ux} ${hy + uy}" stroke="${c}" stroke-width="6.5"/><path d="M${ex} ${ey}L${hx - uy * q} ${hy + ux * q}L${hx + uy * q} ${hy - ux * q}z" fill="${c}" stroke="#fff" stroke-width="1.5"/>` +
+    (name ? `<text x="${tx}" y="${ty}" text-anchor="${senk ? "start" : "middle"}" font-size="21" font-weight="700" fill="${c}" stroke="#fff" stroke-width="5" paint-order="stroke">${name}${unsicher ? "?" : ""}</text>` : "");
+}
+/* prüft einen gezeichneten Pfeil {p, d}; "" = richtig */
+function pruefe(S, A, P) {
+  const k = S.p[P.p][0], l = Math.hypot(...P.d), sl = Math.hypot(...A.d);
+  if (k !== A.k) return `Der Pfeil setzt ${S.k[k][1]} an. Überlege, auf welchen Körper diese Kraft wirkt.` + (A.n.startsWith("Gegen") ? " Die Gegenkraft greift immer am anderen Körper an." : "");
+  const cos = (P.d[0] * A.d[0] + P.d[1] * A.d[1]) / (l * sl);
+  if (cos < -.95) return "Körper stimmt. Die Richtung ist aber genau umgekehrt.";
+  if (cos < .999) return "Körper stimmt. Die Richtung passt noch nicht. Der Pfeil muss genau auf einer Gitterlinie liegen.";
+  if (Math.abs(l - sl) > .01) return `Körper und Richtung stimmen. Der Pfeil ist zu ${l > sl ? "lang" : "kurz"}. Ein Kästchen steht für ${S.mass}.`;
+  return "";
+}
+let aniId = 0;
+function zeigePfeile(t, S, z) {
+  aniId++;
+  z.pf = z.pf || S.auftrag.map(() => null); z.gut = z.gut || S.auftrag.map(() => false);
+  let akt = Math.max(0, z.gut.indexOf(false)), zieh = null;
+  t.karte.innerHTML = `<p class="stufe">${["", "Stufe 1 · Gegenkraft zeichnen", "Stufe 2 · Beide Kräfte zeichnen", "Stufe 3 · Mehrere Kräfte, genau hinsehen"][S.s]}</p><div class="lage"><div><h2>${S.t}</h2><p>${S.x}</p></div>${bildVon(S)}</div><p class="klein">Ziehe den Pfeil von einem der Punkte aus. Jeder Punkt gehört zu einem Körper. Maßstab: 1 Kästchen steht für ${S.mass}.</p><div class="kraefte"></div><div class="buehne"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${S.t}: Zeichenfläche für Kraftpfeile"></svg></div><div class="meldung" aria-live="polite"></div><div class="knoepfe" data-k></div><div data-f></div>`;
+  const svg = $("svg", t.karte), m = $(".meldung", t.karte), fertig = () => z.gut.every(Boolean);
+  svg.innerHTML = `<style>.mt{font-size:26px;font-weight:700;fill:#fff;text-anchor:middle}</style>${Object.entries(S.bild).map(([k, g]) => `<g data-g="${k}">${g}</g>`).join("")}<g data-g="gitter" pointer-events="none">${Array.from({ length: W / K - 1 }, (_, i) => `<path d="M${(i + 1) * K} 0V${H}" stroke="#5c6f86" stroke-opacity=".2"/>`).join("")}${Array.from({ length: H / K - 1 }, (_, i) => `<path d="M0 ${(i + 1) * K}H${W}" stroke="#5c6f86" stroke-opacity=".2"/>`).join("")}<g transform="translate(750 24)"><rect x="-12" y="-18" width="156" height="42" rx="8" fill="#fff" fill-opacity=".92"/><path d="M0 4h30 M0 -2v12 M30 -2v12" stroke="#2b2b33" stroke-width="2.5"/><text x="40" y="10" font-size="17" font-weight="600" fill="#2b2b33">= ${S.mass}</text></g></g><g data-g="pf" pointer-events="none"></g>`;
+  const male = () => {
+    const g = $('[data-g="pf"]', svg);
+    g.innerHTML = S.gegeben.map(f => pfeil(S.p[f.p][1], S.p[f.p][2], f.d[0] * K, f.d[1] * K, FARBE[f.c], f.n)).join("") +
+      z.pf.map((p, i) => p ? pfeil(S.p[p.p][1], S.p[p.p][2], p.d[0] * K, p.d[1] * K, FARBE[S.auftrag[i].c], S.auftrag[i].kurz, !z.gut[i]) : "").join("") +
+      S.p.map(([k, x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#fff" stroke="#2b2b33" stroke-width="3"/><circle cx="${x}" cy="${y}" r="3" fill="#2b2b33"/>`).join("") +
+      S.p.filter(([k], i) => S.p.findIndex(q => q[0] === k) === i).map(([k, x, y]) => { const n = S.k[k][0], b = n.length * 8.6 + 18, v = S.lab?.[k] || [0, 32]; return `<g transform="translate(${x + v[0]} ${y + v[1]})"><rect x="${-b / 2}" y="-14" width="${b}" height="25" rx="12" fill="#2b2b33" fill-opacity=".86"/><text y="4" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">${n}</text></g>`; }).join("");
+  };
+  const chips = () => {
+    $(".kraefte", t.karte).innerHTML = S.auftrag.map((a, i) => `<button class="knopf ${z.gut[i] ? "richtig" : i === akt && !fertig() ? "an" : ""}" data-i="${i}" aria-pressed="${i === akt}" ${z.gut[i] ? "disabled" : ""}><i style="background:${FARBE[a.c]}"></i>${a.kurz}: ${a.n}${z.gut[i] ? " ✓" : ""}</button>`).join("");
+    $$(".kraefte button", t.karte).forEach(b => b.onclick = () => { akt = +b.dataset.i; chips(); });
+    svg.classList.toggle("fest", fertig());
+    $("[data-k]", t.karte).innerHTML = fertig() ? (S.geh ? `<button class="knopf" data-los>Bewegung abspielen</button>` : "") : `<button class="knopf voll" data-pr ${z.pf.some((p, i) => p && !z.gut[i]) ? "" : "disabled"}>Prüfen</button>${S.tipp ? `<button class="knopf" data-tipp>Tipp</button>` : ""}<button class="knopf" data-lo>Lösung zeigen</button>`;
+    const b = s => $(s, t.karte);
+    if (b("[data-pr]")) b("[data-pr]").onclick = pr; if (b("[data-tipp]")) b("[data-tipp]").onclick = () => melde(m, "", S.tipp);
+    if (b("[data-lo]")) b("[data-lo]").onclick = () => { z.hilfe = true; S.auftrag.forEach((A, i) => { if (!z.gut[i]) { z.pf[i] = { p: S.p.findIndex((q, j) => q[0] === A.k && !S.gegeben.some(f => f.p === j)), d: A.d }; if (z.pf[i].p < 0) z.pf[i].p = S.p.findIndex(q => q[0] === A.k); z.gut[i] = true; } }); schluss(); };
+    if (b("[data-los]")) b("[data-los]").onclick = los;
+  };
+  const pr = () => {
+    const txt = []; let falsch = false;
+    S.auftrag.forEach((A, i) => { if (!z.pf[i] || z.gut[i]) return; const f = pruefe(S, A, z.pf[i]); if (f) { falsch = true; txt.push(`<b>${A.kurz}:</b> ${f}`); } else { z.gut[i] = true; txt.push(`<b>${A.kurz}:</b> richtig.`); } });
+    if (fertig()) return schluss();
+    if (z.gut[akt]) akt = z.gut.indexOf(false);
+    if (!falsch) txt.push(`Jetzt fehlt noch ${S.auftrag[akt].kurz}.`);
+    melde(m, falsch ? "schlecht" : "gut", txt.join("<br>")); male(); chips();
+  };
+  const schluss = () => {
+    male(); chips(); melde(m, z.hilfe ? "" : "gut", (z.hilfe ? "" : "<b>Richtig gezeichnet.</b> ") + S.warum);
+    const [f, o] = S.frage, box = $("[data-f]", t.karte);
+    box.innerHTML = `<div class="schritt" style="margin-top:20px"><h3>${f}</h3><div class="antworten"></div><div class="knoepfe" data-w></div></div>`;
+    const ende = () => { t.fertig(z.hilfe || z.frFehler ? "gesehen" : "ok"); $("[data-w]", box).innerHTML = t.weiter("wiederholung", "Zurück zum Anfang"); t.binde(); };
+    o.map((h, i) => [h, i === 0]).sort(() => Math.random() - .5).forEach(([h, ok]) => { const b = document.createElement("button"); b.className = "knopf"; b.textContent = h; b.dataset.ok = +ok; $(".antworten", box).append(b);
+      b.onclick = () => { if (ok) { b.classList.add("richtig"); $$(".antworten button", box).forEach(x => x.disabled = true); ende(); } else { b.classList.add("falsch"); b.disabled = true; z.frFehler = true; } }; });
+  };
+  const los = () => {
+    const id = ++aniId, g = $('[data-g="pf"]', svg), T = 1700, t0 = performance.now(); g.style.opacity = 0;
+    const setze = u => { for (const [k, v] of Object.entries(S.geh)) { const x = 75 * v * u * u; $(`[data-g="${k}"]`, svg).setAttribute("transform", `translate(${x} 0)`); } const s = $("#seil", svg); if (s) s.setAttribute("d", `M${258 + 75 * S.geh.anna * u * u} 213H${642 + 75 * S.geh.ben * u * u}`); };
+    const f = n => { if (id !== aniId) return; const u = Math.max(0, (n - t0) / T); if (u < 1) { setze(u); requestAnimationFrame(f); } else setTimeout(() => { if (id === aniId) { setze(0); g.style.opacity = 1; } }, 700); };
+    requestAnimationFrame(f);
+  };
+  /* Zeichnen mit Finger, Stift oder Maus */
+  const ort = e => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H, W / r.width]; };
+  svg.onpointerdown = e => {
+    if (fertig()) return; const [x, y, f] = ort(e);
+    let i = -1, best = Math.max(34, 30 * f); S.p.forEach((q, j) => { const d = Math.hypot(q[1] - x, q[2] - y); if (d < best) { best = d; i = j; } });
+    const alt = z.pf[akt];
+    if (alt) { const q = S.p[alt.p]; if (Math.hypot(q[1] + alt.d[0] * K - x, q[2] + alt.d[1] * K - y) < best) i = alt.p; }
+    if (i < 0) return melde(m, "", "Beginne an einem der runden Punkte und ziehe von dort aus.");
+    e.preventDefault(); zieh = { p: i, alt }; try { svg.setPointerCapture(e.pointerId); } catch (_) {} melde(m, "", "");
+  };
+  svg.onpointermove = e => {
+    if (!zieh) return; const [x, y] = ort(e), q = S.p[zieh.p], r = v => Math.round(v / K * 2) / 2;
+    const ex = Math.min(W - 4, Math.max(4, x)), ey = Math.min(H - 4, Math.max(4, y));
+    let d = [r(ex - q[1]), r(ey - q[2])]; if (Math.abs(d[1]) <= .5 && Math.abs(d[0]) >= 1.5) d[1] = 0; if (Math.abs(d[0]) <= .5 && Math.abs(d[1]) >= 1.5) d[0] = 0;
+    z.pf[akt] = d[0] || d[1] ? { p: zieh.p, d } : null; male();
+  };
+  svg.onpointerup = svg.onpointercancel = () => { if (!zieh) return; if (!z.pf[akt]) { z.pf[akt] = zieh.alt; male(); } else { const n = z.pf.findIndex((p, i) => !p && !z.gut[i]); if (n >= 0) akt = n; } zieh = null; chips(); };
+  male(); if (fertig()) schluss(); else chips();
+}
+
+/* ---------- Seiten-Wechsel ---------- */
+const TEILE = { einheiten: teil("einheiten", EINHEITEN, zeigeEinheit), umstellen: teil("umstellen", UMSTELLEN, zeigeUmstellen), rechnen: teil("rechnen", AUFGABEN, zeigeRechnen), pfeile: teil("pfeile", SZENEN, zeigePfeile) };
+function wechsel() {
+  const h = location.hash.slice(1), id = document.getElementById("t-" + h) ? h : "wiederholung";
+  $$("main>section").forEach(s => s.hidden = s.id !== "t-" + id);
+  $$("#nav a").forEach(a => a.getAttribute("href") === "#" + id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  window.scrollTo(0, 0);
+}
+addEventListener("hashchange", wechsel); wechsel();
+</script>
+<!-- rechtliches --><style>.erik-recht{font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-align:center;padding:18px 12px 22px;opacity:.75}.erik-recht a{color:inherit}@media print{.erik-recht{display:none}}</style><footer class="erik-recht"><a href="https://dm-pkg.de/impressum.html">Impressum</a> · <a href="https://dm-pkg.de/datenschutz.html">Datenschutz</a></footer><!-- /rechtliches --></body>
+</html>
