@@ -166,10 +166,10 @@ const VORGAENGE = [
       { art: "s", ab: [{ d: 0.6, v: 0, a: 9.81 }], ok: true, w: "Passt: Die Fallstrecke wächst quadratisch, s = ½·g·t². Nach 0,6 s sind es etwa 1,8 m." },
       { art: "a", ab: [{ d: 0.2, v: 0, a: 3 }, { d: 0.2, a: 6 }, { d: 0.2, a: 9 }], ok: false, w: "Passt nicht: Beim freien Fall wird a nicht größer. Es ist die ganze Zeit g = 9,81 m/s²." },
       { art: "v", ab: [{ d: 0.6, v: 0, a: 9.81 }], ok: true, w: "Passt: v steigt gleichmäßig von 0 auf etwa 5,9 m/s. Die Steigung ist g." } ] },
-  { id: "radfahrer", titel: "Halt an der Kreuzung", text: "Ein Radfahrer fährt gleichförmig. Vor einer Kreuzung bremst er gleichmäßig bis zum Stillstand, wartet kurz und fährt dann gleichmäßig wieder an, bis er so schnell ist wie vorher.", richtung: "Fahrtrichtung positiv.",
+  { id: "radfahrer", titel: "Halt an der Kreuzung", text: "Eine Radfahrerin fährt gleichförmig. Vor einer Kreuzung bremst sie gleichmäßig bis zum Stillstand, wartet kurz und fährt dann gleichmäßig wieder an, bis sie so schnell ist wie vorher.", richtung: "Fahrtrichtung positiv.",
     o: [
       { art: "v", ab: [{ d: 2, v: 5 }, { d: 2, a: -2.5 }, { d: 2 }, { d: 2, a: 2.5 }, { d: 1 }], ok: true, w: "Passt: konstant, gleichmäßig auf null, null, gleichmäßig zurück auf 5 m/s, konstant." },
-      { art: "s", ab: [{ d: 2, v: 5 }, { d: 2, v: -2.5 }, { d: 2, v: 0 }, { d: 3, v: 5 }], ok: false, w: "Passt nicht: Zwischendurch wird s kleiner. Der Radfahrer führe ein Stück zurück." },
+      { art: "s", ab: [{ d: 2, v: 5 }, { d: 2, v: -2.5 }, { d: 2, v: 0 }, { d: 3, v: 5 }], ok: false, w: "Passt nicht: Zwischendurch wird s kleiner. Die Radfahrerin führe ein Stück zurück." },
       { art: "s", ab: [{ d: 2, v: 5 }, { d: 2, a: -2.5 }, { d: 2 }, { d: 2, a: 2.5 }, { d: 1 }], ok: true, w: "Passt: Gerade, dann flacher werdend bis waagerecht (Stillstand), dann wieder steiler werdend bis zur alten Steigung." } ] },
   { id: "jogger", titel: "Zum Briefkasten und zurück", text: "Ein Jogger läuft mit konstant 3 m/s 60 m bis zum Briefkasten. Er wirft einen Brief ein (10 s Pause) und läuft genauso schnell zurück.", richtung: "Richtung zum Briefkasten positiv.",
     o: [
